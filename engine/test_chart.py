@@ -7,7 +7,7 @@ def test_julian_day_j2000():
     assert to_julian_day(datetime(2000, 1, 1, 12, 0), "UTC") == 2451545.0
 
 def test_sun_at_j2000():
-    # Sun was at about 10 degrees Capricorn on this moment
+    # Sidereal (Lahiri): Sun was about 16.5 degrees Sagittarius
     pos = planet_position(2451545.0, swe.SUN)
-    assert pos["sign"] == "Capricorn"
-    assert 10.0 < pos["degree"] < 11.0
+    assert pos["sign"] == "Sagittarius"
+    assert 16.0 < pos["degree"] < 17.0
