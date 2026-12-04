@@ -6,6 +6,16 @@ swe.set_sid_mode(swe.SIDM_LAHIRI)
 SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo",
          "Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
 
+NAKSHATRAS = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra",
+              "Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni",
+              "Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha",
+              "Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana",
+              "Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"]
+
+NAK_SIZE = 360 / 27        # 13.333 degrees
+PADA_SIZE = NAK_SIZE / 4   # 3.333 degrees
+
+
 def to_julian_day(local_dt: datetime, tz_name: str) -> float:
     """Local birth time + timezone name -> Julian Day (UT)."""
     aware = local_dt.replace(tzinfo=ZoneInfo(tz_name))   # 1. attach the timezone
@@ -13,8 +23,6 @@ def to_julian_day(local_dt: datetime, tz_name: str) -> float:
     hour = utc.hour + utc.minute / 60                    # 3. decimal hour
     return swe.julday(utc.year, utc.month, utc.day, hour)
 
-    # TODO 1: attach tz_name to local_dt, convert to UTC,
-    # then call swe.julday(year, month, day, hour_as_decimal)
 
 def longitude_to_sign(lon: float) -> tuple[str, float]:
     lon = lon % 360              # keep the value inside 0 to 360
@@ -42,4 +50,37 @@ def planet_position(jd: float, planet_id: int) -> dict:
         "retrograde": speed < 0,
     }
     # TODO 3: use swe.calc_ut(jd, planet_id, swe.FLG_SWIEPH | swe.FLG_SPEED)
-    # result[0][0] is longitude, result[0][3] is speed (negative = retrograde)
+    
+def longitude_to_nakshatra(lon: float) -> tuple[str, int]:
+    """Longitude -> (nakshatra name, pada 1 to 4)."""
+    lon = lon % 360
+    n_index = int(lon // NAK_SIZE)         # which 13.33° street
+    into = lon - n_index * NAK_SIZE        # how far into that street
+    pada = int(into // PADA_SIZE) + 1      # which quarter, counted from 1
+    return NAKSHATRAS[n_index], pada
+    # TODO 4:
+
+PLANETS = [("Sun", swe.SUN), ("Moon", swe.MOON), ("Mars", swe.MARS),
+           ("Mercury", swe.MERCURY), ("Jupiter", swe.JUPITER),
+           ("Venus", swe.VENUS), ("Saturn", swe.SATURN),
+           ("Rahu", swe.MEAN_NODE)]
+
+def all_planets(jd: float) -> dict:
+    chart = {}
+    for name, pid in PLANETS:
+        chart[name] = planet_position(jd, pid)
+
+    # Ketu is always exactly opposite Rahu (180° away)
+    rahu_lon = chart["Rahu"]["longitude"]
+    ketu_lon = (rahu_lon + 180) % 360
+    sign, degree = longitude_to_sign(ketu_lon)
+    chart["Ketu"] = {"sign": sign, "degree": degree,
+                     "longitude": ketu_lon, "retrograde": True}
+
+    # add nakshatra and pada to every entry
+    for name in chart:
+        nak, pada = longitude_to_nakshatra(chart[name]["longitude"])
+        chart[name]["nakshatra"] = nak
+        chart[name]["pada"] = pada
+    return chart
+    # TODO 5
