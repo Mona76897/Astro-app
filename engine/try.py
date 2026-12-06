@@ -1,25 +1,17 @@
-import swisseph as swe
-from chart import planet_position
-
-jd = 2451545.0
-swe.set_sid_mode(swe.SIDM_LAHIRI)
-print("Ayanamsa:", swe.get_ayanamsa_ut(jd))
-print("Sun:", planet_position(jd, swe.SUN))
-print("Moon:", planet_position(jd, swe.MOON))
-
 from datetime import datetime
-from chart import to_julian_day
+from chart import to_julian_day, all_planets, lagna, house_of
 
-
+# Priya: 15 Aug 1995, 6:30 AM, Coimbatore (11.0168 N, 76.9558 E)
 jd = to_julian_day(datetime(1995, 8, 15, 6, 30), "Asia/Kolkata")
 print("Julian Day:", jd)
+print()
 
-for name, pid in [("Sun", swe.SUN), ("Moon", swe.MOON), ("Saturn", swe.SATURN)]:
-    print(name, planet_position(jd, pid))
+l = lagna(jd, 11.0168, 76.9558)
+print(f"Lagna: {l['sign']} {l['degree']:.2f}  {l['nakshatra']} pada {l['pada']}")
+print()
 
-from chart import all_planets
-
-chart = all_planets(jd)
-for name, p in chart.items():
-    print(name, p["sign"], round(p["degree"], 2), p["nakshatra"], p["pada"],
-          "R" if p["retrograde"] else "")
+print(f"{'Planet':8} {'Sign':12} {'Degree':>7}  {'Nakshatra':18} {'Pada':>4} {'House':>5}  R")
+for name, p in all_planets(jd).items():
+    house = house_of(p["longitude"], l["longitude"])
+    retro = "R" if p["retrograde"] else ""
+    print(f"{name:8} {p['sign']:12} {p['degree']:7.2f}  {p['nakshatra']:18} {p['pada']:>4} {house:>5}  {retro}")

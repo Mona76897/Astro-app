@@ -30,11 +30,6 @@ def longitude_to_sign(lon: float) -> tuple[str, float]:
     degree = lon % 30            # how far into that block
     return SIGNS[index], degree
 
-print(longitude_to_sign(256.4))   # expect ('Sagittarius', 16.4)
-print(longitude_to_sign(0))       # expect ('Aries', 0.0)
-print(longitude_to_sign(359.9))   # expect ('Pisces', 29.9)
-print(longitude_to_sign(30))      # expect ('Taurus', 0.0)
-print(longitude_to_sign(-5))      # expect ('Pisces', 25.0)
 
 def planet_position(jd: float, planet_id: int) -> dict:
     """Return sign, degree and retrograde flag for one planet."""
@@ -84,3 +79,41 @@ def all_planets(jd: float) -> dict:
         chart[name]["pada"] = pada
     return chart
     # TODO 5
+
+def lagna(jd: float, lat: float, lon: float) -> dict:
+    """Ascendant in the sidereal zodiac. lat/lon in degrees (east and north are positive)."""
+    cusps, ascmc = swe.houses_ex(jd, lat, lon, b'W', swe.FLG_SIDEREAL)
+    asc = ascmc[0]                       # ascendant longitude
+    sign, degree = longitude_to_sign(asc)
+    nak, pada = longitude_to_nakshatra(asc)
+    return {"sign": sign, "degree": degree, "longitude": asc,
+            "nakshatra": nak, "pada": pada}
+
+def house_of(planet_longitude: float, lagna_longitude: float) -> int:
+    """Whole Sign house number (1 to 12)."""
+    planet_sign = int(planet_longitude % 360 // 30)
+    lagna_sign = int(lagna_longitude % 360 // 30)
+    return (planet_sign - lagna_sign) % 12 + 1
+
+def build_chart(date_, time_, tz_name, lat, lon):
+    """date_ = (year, month, day); time_ = (hour, minute) or None if unknown."""
+    y, m, d = date_
+    known = time_ is not None
+    h, mi = time_ if known else (12, 0)           # unknown: use local noon
+    jd = to_julian_day(datetime(y, m, d, h, mi), tz_name)
+
+    chart = {"time_known": known, "planets": all_planets(jd)}
+
+    if known:
+        chart["lagna"] = lagna(jd, lat, lon)
+        for p in chart["planets"].values():
+            p["house"] = house_of(p["longitude"], chart["lagna"]["longitude"])
+    else:
+        chart["lagna"] = None                      # not available without a birth time
+        start = all_planets(to_julian_day(datetime(y, m, d, 0, 0), tz_name))
+        end = all_planets(to_julian_day(datetime(y, m, d, 23, 59), tz_name))
+        for name, p in chart["planets"].items():
+            p["house"] = None
+            p["sign_certain"] = start[name]["sign"] == end[name]["sign"]
+            p["nakshatra_certain"] = start[name]["nakshatra"] == end[name]["nakshatra"]
+    return chart
