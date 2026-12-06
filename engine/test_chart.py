@@ -98,3 +98,16 @@ def test_london_summer_vs_winter():
     winter_utc = to_julian_day(datetime(1995, 1, 15, 12, 0), "UTC")
     assert abs(summer - summer_utc) < 1e-9
     assert abs(winter - winter_utc) < 1e-9
+
+from fastapi.testclient import TestClient
+from main import app
+
+def test_api_uses_lahiri():
+    client = TestClient(app)
+    r = client.post("/chart", json={
+        "birth_date": "1995-08-15", "birth_time": "06:30",
+        "timezone": "Asia/Kolkata", "latitude": 11.0168, "longitude": 76.9558})
+    assert r.status_code == 200
+    data = r.json()
+    assert abs(data["planets"]["Sun"]["degree"] - 27.96) < 0.05
+    assert abs(data["lagna"]["degree"] - 1.46) < 0.05
