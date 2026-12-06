@@ -33,11 +33,11 @@ def longitude_to_sign(lon: float) -> tuple[str, float]:
 
 def planet_position(jd: float, planet_id: int) -> dict:
     """Return sign, degree and retrograde flag for one planet."""
-    swe.set_sid_mode(swe.SIDM_LAHIRI) 
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
     flags = swe.FLG_MOSEPH | swe.FLG_SPEED | swe.FLG_SIDEREAL
     result, _ = swe.calc_ut(jd, planet_id, flags)
-    lon = result[0]          # sidereal longitude, 0 to 360
-    speed = result[3]        # degrees per day; negative means retrograde
+    lon = result[0]
+    speed = result[3]
     sign, degree = longitude_to_sign(lon)
     return {
         "sign": sign,
@@ -83,9 +83,9 @@ def all_planets(jd: float) -> dict:
 
 def lagna(jd: float, lat: float, lon: float) -> dict:
     """Ascendant in the sidereal zodiac. lat/lon in degrees (east and north are positive)."""
-     swe.set_sid_mode(swe.SIDM_LAHIRI)   
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
     cusps, ascmc = swe.houses_ex(jd, lat, lon, b'W', swe.FLG_SIDEREAL)
-    asc = ascmc[0]                       # ascendant longitude
+    asc = ascmc[0]
     sign, degree = longitude_to_sign(asc)
     nak, pada = longitude_to_nakshatra(asc)
     return {"sign": sign, "degree": degree, "longitude": asc,
