@@ -1,14 +1,22 @@
 from datetime import date, time
 from typing import Optional
+from pathlib import Path
+from fastapi.responses import FileResponse
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException,Query
 from pydantic import BaseModel, Field
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from places import search_places
 
 from chart import build_chart
 
 app = FastAPI(title="Astro Engine")
+PAGE = Path(__file__).parent / "static" / "index.html"
 
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(PAGE)
 
 class ChartRequest(BaseModel):
     birth_date: date                       # "1995-08-15"
@@ -34,3 +42,11 @@ def chart(req: ChartRequest):
     t = (req.birth_time.hour, req.birth_time.minute) if req.birth_time else None
     return build_chart((d.year, d.month, d.day), t, req.timezone,
                        req.latitude, req.longitude)
+
+@app.get("/places")
+def places(q: str = Query(min_length=2, max_length=100)):
+    """Search a place name. Returns up to 5 matches with coordinates and timezone."""
+    try:
+        return list(search_places(q.strip()))
+    except Exception:
+        raise HTTPException(status_code=502, detail="Place search is unavailable right now")

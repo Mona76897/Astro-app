@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astro: your birth chart</title>
+<style>
+  :root { --bg:#fafaf7; --text:#1e1e24; --muted:#6b6b76; --card:#ffffff; --line:#e3e3dc; --accent:#5b3fa0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16151c; --text:#ecebf2; --muted:#9c9aa8; --card:#1f1e27; --line:#33313d; --accent:#a58bff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, sans-serif; line-height:1.5; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+  p.sub { color: var(--muted); margin-top: 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
+  label { display:block; font-size:.85rem; color:var(--muted); margin-top:12px; }
+  input { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:8px;
+          background:var(--bg); color:var(--text); }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .check { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:.95rem; }
+  .check input { width:auto; }
+  button { margin-top:16px; width:100%; padding:12px; font-size:1rem; border:0; border-radius:8px;
+           background:var(--accent); color:#fff; cursor:pointer; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse: collapse; width:100%; min-width:480px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); font-size:.95rem; }
+  th { color:var(--muted); font-weight:600; font-size:.8rem; text-transform:uppercase; }
+  .note { color:var(--muted); font-size:.9rem; }
+  .err { color:#c0392b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Birth chart</h1>
+  <p class="sub">Vedic (sidereal, Lahiri). A tool for reflection, not a prediction of your future.</p>
+
+  <div class="card">
+    <form id="f">
+      <div class="row">
+        <div><label for="date">Birth date</label><input id="date" type="date" required value="1995-08-15"></div>
+        <div><label for="time">Birth time</label><input id="time" type="time" value="06:30"></div>
+      </div>
+      <div class="check"><input id="unknown" type="checkbox"><label for="unknown" style="margin:0;color:inherit">I don't know my birth time</label></div>
+       <label for="place">Birth place</label>
+      <div style="display:flex; gap:8px;">
+        <input id="place" placeholder="e.g. Coimbatore" autocomplete="off">
+        <button type="button" id="find" style="margin:0; width:auto; padding:10px 16px;">Find</button>
+      </div>
+      <div id="matches" class="note"></div>
+      <label for="tz">Timezone</label>
+      <input id="tz" required value="Asia/Kolkata">
+      <div class="row">
+        <div><label for="lat">Latitude</label><input id="lat" type="number" step="any" required value="11.0168"></div>
+        <div><label for="lon">Longitude</label><input id="lon" type="number" step="any" required value="76.9558"></div>
+      </div>
+      <button type="submit">Show my chart</button>
+    </form>
+  </div>
+
+  <div id="out"></div>
+</main>
+
+<script>
+const f = document.getElementById("f");
+const out = document.getElementById("out");
+const unknown = document.getElementById("unknown");
+const timeInput = document.getElementById("time");
+
+unknown.addEventListener("change", () => { timeInput.disabled = unknown.checked; });
+const place = document.getElementById("place");
+const matches = document.getElementById("matches");
+
+async function findPlace() {
+  const q = place.value.trim();
+  if (q.length < 2) { matches.textContent = "Type at least 2 letters."; return; }
+  matches.textContent = "Searching...";
+  try {
+    const r = await fetch("/places?q=" + encodeURIComponent(q));
+    const list = await r.json();
+    if (!r.ok) { matches.textContent = "Place search is unavailable. You can type the details below."; return; }
+    if (list.length === 0) { matches.textContent = "No match found. Try adding the country."; return; }
+    matches.innerHTML = "";
+    list.forEach(m => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = m.name;
+      b.style.cssText = "display:block; width:100%; text-align:left; margin-top:6px; padding:8px; font-size:.9rem; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; cursor:pointer;";
+      b.addEventListener("click", () => {
+        document.getElementById("lat").value = m.latitude.toFixed(4);
+        document.getElementById("lon").value = m.longitude.toFixed(4);
+        document.getElementById("tz").value = m.timezone;
+        matches.textContent = "Selected: " + m.name + " (" + m.timezone + ")";
+      });
+      matches.appendChild(b);
+    });
+  } catch (err) {
+    matches.textContent = "Place search is unavailable. You can type the details below.";
+  }
+}
+document.getElementById("find").addEventListener("click", findPlace);
+place.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); findPlace(); } });
+
+function dm(x) {
+  const d = Math.floor(x);
+  const m = Math.floor((x - d) * 60);
+  return d + "\u00B0" + String(m).padStart(2, "0") + "\u2032";
+}
+
+function cell(text) {
+  const td = document.createElement("td");
+  td.textContent = text;
+  return td;
+}
+
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  out.textContent = "Calculating...";
+  const body = {
+    birth_date: document.getElementById("date").value,
+    timezone: document.getElementById("tz").value.trim(),
+    latitude: parseFloat(document.getElementById("lat").value),
+    longitude: parseFloat(document.getElementById("lon").value),
+  };
+  if (!unknown.checked && timeInput.value) body.birth_time = timeInput.value;
+
+  try {
+    const r = await fetch("/chart", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await r.json();
+    if (!r.ok) {
+      out.innerHTML = "";
+      const p = document.createElement("p");
+      p.className = "err";
+      p.textContent = "Could not make the chart: " + JSON.stringify(data.detail);
+      out.appendChild(p);
+      return;
+    }
+    render(data);
+  } catch (err) {
+    out.textContent = "Something went wrong. Is the server running?";
+  }
+});
+
+function render(data) {
+  out.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const h = document.createElement("h2");
+  if (data.lagna) {
+    h.textContent = "Lagna: " + data.lagna.sign + " " + dm(data.lagna.degree) +
+      " (" + data.lagna.nakshatra + ", pada " + data.lagna.pada + ")";
+  } else {
+    h.textContent = "Lagna and houses: not available without a birth time";
+  }
+  h.style.fontSize = "1.1rem";
+  card.appendChild(h);
+
+  if (!data.time_known) {
+    const n = document.createElement("p");
+    n.className = "note";
+    n.textContent = "Without a birth time the rising sign and houses can't be known. " +
+      "Planets are shown for noon. A '?' means that planet changes sign or nakshatra during that day, so it could be different.";
+    card.appendChild(n);
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "scroll";
+  const table = document.createElement("table");
+  const head = document.createElement("tr");
+  ["Planet", "Sign", "Degree", "Nakshatra", "Pada", "House", ""].forEach(t => {
+    const th = document.createElement("th"); th.textContent = t; head.appendChild(th);
+  });
+  table.appendChild(head);
+
+  for (const [name, p] of Object.entries(data.planets)) {
+    const tr = document.createElement("tr");
+    const uncertainSign = data.time_known === false && p.sign_certain === false;
+    const uncertainNak = data.time_known === false && p.nakshatra_certain === false;
+    tr.appendChild(cell(name));
+    tr.appendChild(cell(p.sign + (uncertainSign ? " ?" : "")));
+    tr.appendChild(cell(dm(p.degree)));
+    tr.appendChild(cell(p.nakshatra + (uncertainNak ? " ?" : "")));
+    tr.appendChild(cell(uncertainNak ? "?" : p.pada));
+    tr.appendChild(cell(p.house == null ? "-" : p.house));
+    tr.appendChild(cell(p.retrograde ? "R" : ""));
+    table.appendChild(tr);
+  }
+  wrap.appendChild(table);
+  card.appendChild(wrap);
+
+  const foot = document.createElement("p");
+  foot.className = "note";
+  foot.textContent = "R = retrograde. Whole Sign houses. Rahu is the mean node.";
+  card.appendChild(foot);
+  out.appendChild(card);
+}
+</script>
+</body>
+</html>

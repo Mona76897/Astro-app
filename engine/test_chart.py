@@ -111,3 +111,24 @@ def test_api_uses_lahiri():
     data = r.json()
     assert abs(data["planets"]["Sun"]["degree"] - 27.96) < 0.05
     assert abs(data["lagna"]["degree"] - 1.46) < 0.05
+
+def test_home_page_loads():
+    client = TestClient(app)
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "Birth chart" in r.text
+
+def test_timezone_for():
+    from places import timezone_for
+    assert timezone_for(51.5074, -0.1278) == "Europe/London"
+    assert timezone_for(11.0168, 76.9558) == "Asia/Kolkata"
+
+
+def test_places_endpoint(monkeypatch):
+    import places
+    monkeypatch.setattr(places, "_geocode", lambda q: [
+        {"display_name": "Coimbatore, Tamil Nadu, India", "lat": "11.0018", "lon": "76.9629"}])
+    places.search_places.cache_clear()
+    r = TestClient(app).get("/places", params={"q": "Coimbatore"})
+    assert r.status_code == 200
+    assert r.json()[0]["timezone"] == "Asia/Kolkata"
