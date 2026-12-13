@@ -4,7 +4,7 @@
       "id": "rahu-ketu",
       "title": {
         "en": "Rahu and Ketu",
-        "ta": ""
+        "ta": "ராகு மற்றும் கேது"
       },
       "body": {
         "en": [
@@ -12,61 +12,75 @@
           "In the Puranic story of the churning of the ocean (Samudra Manthan), the asura Svarbhanu disguised himself as a god and drank some of the nectar of immortality. The Sun and Moon noticed and told Vishnu, who cut off his head. The head became Rahu and the body became Ketu, and tradition says they chase the Sun and Moon, which is how eclipses are explained.",
           "Traditionally Rahu is linked with worldly desire, ambition and the unconventional, and Ketu with detachment and letting go. These are traditional ideas, not predictions."
         ],
-        "ta": []
+        "ta": [
+          "வானியலில், ராகுவும் கேதுவும் சந்திரனின் பாதை சூரியனின் பாதையை (கிரகண வீதி) கடக்கும் இரு புள்ளிகள். அவை எப்போதும் ஒன்றுக்கொன்று நேர் எதிரே இருக்கும்; ராசிச் சக்கரத்தில் மெதுவாகப் பின்னோக்கி நகர்ந்து, ஒரு சுற்றை முடிக்க சுமார் 18.6 ஆண்டுகள் ஆகும். சூரியனும் சந்திரனும் இந்தப் புள்ளிகளுக்கு அருகில் வரும்போது கிரகணங்கள் நிகழ்கின்றன; அதனால்தான் மரபில் இவற்றுக்கு முக்கியத்துவம் கிடைத்தது.",
+          "பாற்கடலைக் கடைந்த புராணக் கதையில், சுவர்பானு என்ற அசுரன் தேவனைப் போல வேடமிட்டு அமுதத்தில் சிறிது அருந்தினான். சூரியனும் சந்திரனும் அதைக் கண்டு விஷ்ணுவிடம் சொன்னார்கள்; விஷ்ணு அவன் தலையை வெட்டினார். தலை ராகுவாகவும் உடல் கேதுவாகவும் ஆனது. அவை சூரியனையும் சந்திரனையும் துரத்துவதாகவும், அதுவே கிரகணம் என்றும் மரபு கூறுகிறது.",
+          "மரபுப்படி ராகு உலகியல் ஆசை, லட்சியம், வழக்கத்துக்கு மாறானவற்றோடும், கேது பற்றின்மை, விட்டுவிடுதலோடும் தொடர்புடையவை. இவை மரபுக் கருத்துகள்; எதிர்காலக் கணிப்புகள் அல்ல."
+        ]
       }
     },
     {
       "id": "elements",
       "title": {
         "en": "The four elements of the signs",
-        "ta": ""
+        "ta": "ராசிகளின் நான்கு தத்துவங்கள்"
       },
       "body": {
         "en": [
           "The twelve signs are grouped into four elements. Fire: Aries, Leo, Sagittarius. Earth: Taurus, Virgo, Capricorn. Air: Gemini, Libra, Aquarius. Water: Cancer, Scorpio, Pisces.",
           "Traditionally fire signs are linked with energy and initiative, earth with steadiness and practicality, air with thought and communication, and water with feeling and intuition."
         ],
-        "ta": []
+        "ta": [
+          "பன்னிரண்டு ராசிகள் நான்கு தத்துவங்களாகப் பிரிக்கப்படுகின்றன. நெருப்பு: மேஷம், சிம்மம், தனுசு. நிலம்: ரிஷபம், கன்னி, மகரம். காற்று: மிதுனம், துலாம், கும்பம். நீர்: கடகம், விருச்சிகம், மீனம்.",
+          "மரபுப்படி நெருப்பு ராசிகள் சுறுசுறுப்பு, முன்முயற்சியோடும்; நிலம் நிதானம், நடைமுறைத்தன்மையோடும்; காற்று சிந்தனை, தொடர்போடும்; நீர் உணர்வு, உள்ளுணர்வோடும் தொடர்புடையவை."
+        ]
       }
     },
     {
       "id": "zodiac",
       "title": {
         "en": "Where the zodiac comes from",
-        "ta": ""
+        "ta": "ராசிச் சக்கரம் எங்கிருந்து வந்தது"
       },
       "body": {
         "en": [
           "The zodiac divides the Sun's yearly path into twelve parts of 30 degrees each. Historians trace this system to Babylonian astronomy around the 5th century BCE. It later spread to Greece and India, where it combined with the older nakshatra system. Scholars differ on how much each culture borrowed."
         ],
-        "ta": []
+        "ta": [
+          "ராசிச் சக்கரம், சூரியனின் ஆண்டுப் பாதையை தலா 30 பாகை கொண்ட பன்னிரண்டு பகுதிகளாகப் பிரிக்கிறது. வரலாற்றாசிரியர்கள் இந்த முறையைக் கி.மு. 5ஆம் நூற்றாண்டு வாக்கில் பாபிலோனிய வானியலில் காண்கிறார்கள். பின்னர் அது கிரேக்கத்துக்கும் இந்தியாவுக்கும் பரவி, இந்தியாவில் பழைய நட்சத்திர முறையுடன் இணைந்தது. ஒவ்வொரு பண்பாடும் எவ்வளவு கடன் வாங்கியது என்பதில் அறிஞர்களிடையே கருத்து வேறுபாடு உண்டு."
+        ]
       }
     },
     {
       "id": "sidereal",
       "title": {
         "en": "Sidereal and tropical, and the ayanamsa",
-        "ta": ""
+        "ta": "நிராயணம், சாயனம், அயனாம்சம்"
       },
       "body": {
         "en": [
           "The tropical zodiac starts at the spring equinox and follows the seasons. The sidereal zodiac is fixed to the stars. Because the Earth's axis wobbles very slowly, the two starting points have drifted apart. The gap is called the ayanamsa and is about 24 degrees today.",
           "This app uses the sidereal zodiac with the Lahiri ayanamsa, which is the usual choice in India."
         ],
-        "ta": []
+        "ta": [
+          "சாயன ராசிச் சக்கரம் வசந்த சம இரவு நாளிலிருந்து தொடங்கி பருவங்களைப் பின்பற்றுகிறது. நிராயண ராசிச் சக்கரம் நட்சத்திரங்களோடு நிலைத்திருக்கிறது. பூமியின் அச்சு மிக மெதுவாக ஆடுவதால், இவ்விரு தொடக்கப் புள்ளிகளும் காலப்போக்கில் விலகிவிட்டன. அந்த இடைவெளியே அயனாம்சம்; இன்று அது சுமார் 24 பாகை.",
+          "இந்தச் செயலி நிராயண முறையையும் லஹிரி அயனாம்சத்தையும் பயன்படுத்துகிறது; இந்தியாவில் இதுவே வழக்கமான தேர்வு."
+        ]
       }
     },
     {
       "id": "nakshatras",
       "title": {
         "en": "The 27 nakshatras",
-        "ta": ""
+        "ta": "27 நட்சத்திரங்கள்"
       },
       "body": {
         "en": [
           "Each of the 27 nakshatras spans 13 degrees 20 minutes of the zodiac and has four padas of 3 degrees 20 minutes. Each has a ruling deity and a planetary lord. The Moon's nakshatra at birth sets the starting point of the Vimshottari dasha timing system. Some traditions name a few deities differently."
         ],
-        "ta": []
+        "ta": [
+          "27 நட்சத்திரங்கள் ஒவ்வொன்றும் ராசிச் சக்கரத்தில் 13 பாகை 20 கலை பரப்பளவு கொண்டவை; ஒவ்வொன்றிலும் 3 பாகை 20 கலை கொண்ட நான்கு பாதங்கள் உள்ளன. ஒவ்வொரு நட்சத்திரத்திற்கும் ஓர் அதிதேவதையும் ஒரு கிரக அதிபதியும் உண்டு. பிறக்கும் போது சந்திரன் இருக்கும் நட்சத்திரம் விம்சோத்தரி தசையின் தொடக்கப் புள்ளியை நிர்ணயிக்கிறது. சில மரபுகளில் சில தெய்வங்களின் பெயர்கள் வேறுபடலாம்."
+        ]
       }
     }
   ],
@@ -75,163 +89,190 @@
       "index": 0,
       "name": "Ashwini",
       "deity": "Ashwini Kumaras",
-      "lord": "Ketu"
+      "lord": "Ketu",
+      "deity_ta": "அசுவினி தேவர்கள்"
     },
     {
       "index": 1,
       "name": "Bharani",
       "deity": "Yama",
-      "lord": "Venus"
+      "lord": "Venus",
+      "deity_ta": "யமன்"
     },
     {
       "index": 2,
       "name": "Krittika",
       "deity": "Agni",
-      "lord": "Sun"
+      "lord": "Sun",
+      "deity_ta": "அக்னி"
     },
     {
       "index": 3,
       "name": "Rohini",
       "deity": "Brahma (Prajapati)",
-      "lord": "Moon"
+      "lord": "Moon",
+      "deity_ta": "பிரம்மா (பிரஜாபதி)"
     },
     {
       "index": 4,
       "name": "Mrigashira",
       "deity": "Soma",
-      "lord": "Mars"
+      "lord": "Mars",
+      "deity_ta": "சோமன் (சந்திரன்)"
     },
     {
       "index": 5,
       "name": "Ardra",
       "deity": "Rudra",
-      "lord": "Rahu"
+      "lord": "Rahu",
+      "deity_ta": "ருத்ரன்"
     },
     {
       "index": 6,
       "name": "Punarvasu",
       "deity": "Aditi",
-      "lord": "Jupiter"
+      "lord": "Jupiter",
+      "deity_ta": "அதிதி"
     },
     {
       "index": 7,
       "name": "Pushya",
       "deity": "Brihaspati",
-      "lord": "Saturn"
+      "lord": "Saturn",
+      "deity_ta": "பிரகஸ்பதி"
     },
     {
       "index": 8,
       "name": "Ashlesha",
       "deity": "Nagas (Sarpa)",
-      "lord": "Mercury"
+      "lord": "Mercury",
+      "deity_ta": "நாகங்கள் (சர்ப்பம்)"
     },
     {
       "index": 9,
       "name": "Magha",
       "deity": "Pitris (ancestors)",
-      "lord": "Ketu"
+      "lord": "Ketu",
+      "deity_ta": "பிதுர்கள் (முன்னோர்)"
     },
     {
       "index": 10,
       "name": "Purva Phalguni",
       "deity": "Bhaga",
-      "lord": "Venus"
+      "lord": "Venus",
+      "deity_ta": "பகன்"
     },
     {
       "index": 11,
       "name": "Uttara Phalguni",
       "deity": "Aryaman",
-      "lord": "Sun"
+      "lord": "Sun",
+      "deity_ta": "அர்யமா"
     },
     {
       "index": 12,
       "name": "Hasta",
       "deity": "Savitar",
-      "lord": "Moon"
+      "lord": "Moon",
+      "deity_ta": "சவிதா"
     },
     {
       "index": 13,
       "name": "Chitra",
       "deity": "Tvashtar (Vishvakarma)",
-      "lord": "Mars"
+      "lord": "Mars",
+      "deity_ta": "துவஷ்டா (விஸ்வகர்மா)"
     },
     {
       "index": 14,
       "name": "Swati",
       "deity": "Vayu",
-      "lord": "Rahu"
+      "lord": "Rahu",
+      "deity_ta": "வாயு"
     },
     {
       "index": 15,
       "name": "Vishakha",
       "deity": "Indra and Agni",
-      "lord": "Jupiter"
+      "lord": "Jupiter",
+      "deity_ta": "இந்திரன், அக்னி"
     },
     {
       "index": 16,
       "name": "Anuradha",
       "deity": "Mitra",
-      "lord": "Saturn"
+      "lord": "Saturn",
+      "deity_ta": "மித்ரன்"
     },
     {
       "index": 17,
       "name": "Jyeshtha",
       "deity": "Indra",
-      "lord": "Mercury"
+      "lord": "Mercury",
+      "deity_ta": "இந்திரன்"
     },
     {
       "index": 18,
       "name": "Mula",
       "deity": "Nirriti",
-      "lord": "Ketu"
+      "lord": "Ketu",
+      "deity_ta": "நிருதி"
     },
     {
       "index": 19,
       "name": "Purva Ashadha",
       "deity": "Apas (waters)",
-      "lord": "Venus"
+      "lord": "Venus",
+      "deity_ta": "அப (நீர்)"
     },
     {
       "index": 20,
       "name": "Uttara Ashadha",
       "deity": "Vishvadevas",
-      "lord": "Sun"
+      "lord": "Sun",
+      "deity_ta": "விஸ்வதேவர்கள்"
     },
     {
       "index": 21,
       "name": "Shravana",
       "deity": "Vishnu",
-      "lord": "Moon"
+      "lord": "Moon",
+      "deity_ta": "விஷ்ணு"
     },
     {
       "index": 22,
       "name": "Dhanishta",
       "deity": "The eight Vasus",
-      "lord": "Mars"
+      "lord": "Mars",
+      "deity_ta": "எட்டு வசுக்கள்"
     },
     {
       "index": 23,
       "name": "Shatabhisha",
       "deity": "Varuna",
-      "lord": "Rahu"
+      "lord": "Rahu",
+      "deity_ta": "வருணன்"
     },
     {
       "index": 24,
       "name": "Purva Bhadrapada",
       "deity": "Aja Ekapada",
-      "lord": "Jupiter"
+      "lord": "Jupiter",
+      "deity_ta": "அஜ ஏகபாதன்"
     },
     {
       "index": 25,
       "name": "Uttara Bhadrapada",
       "deity": "Ahir Budhnya",
-      "lord": "Saturn"
+      "lord": "Saturn",
+      "deity_ta": "அஹிர்புத்ன்யன்"
     },
     {
       "index": 26,
       "name": "Revati",
       "deity": "Pushan",
-      "lord": "Mercury"
+      "lord": "Mercury",
+      "deity_ta": "பூஷன்"
     }
   ]
 }

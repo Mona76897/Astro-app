@@ -65,3 +65,12 @@ def test_learn_content():
     data = r.json()
     assert [n["name"] for n in data["nakshatras"]] == NAKSHATRAS
     assert data["nakshatras"][26]["lord"] == "Mercury"
+
+REFLECTIONS_FILE = Path(__file__).parent / "static" / "reflections.json"
+
+
+@app.get("/reflections.json", include_in_schema=False)
+def reflections_content():
+    return FileResponse(REFLECTIONS_FILE, media_type="application/json")
+
+    

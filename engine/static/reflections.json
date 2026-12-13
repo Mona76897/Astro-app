@@ -1,0 +1,124 @@
+{
+  "moon": {
+    "Aries": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Aries is traditionally linked with directness and energy. You may tend to act on a feeling as soon as it arrives.",
+        "question": "When a feeling arrives fast, what helps you pause for a moment before you act?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. மேஷ ராசி பாரம்பரியமாக நேரடித்தன்மை, சுறுசுறுப்பு ஆகியவற்றோடு தொடர்புடையது. உணர்வு வந்தவுடனே செயல்படும் போக்கு இருக்கலாம்.",
+        "question": "ஒரு உணர்வு வேகமாக வரும்போது, செயல்படும் முன் ஒரு கணம் நிற்க உங்களுக்கு எது உதவுகிறது?"
+      }
+    },
+    "Taurus": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Taurus is traditionally linked with steadiness, comfort and routine. Familiar things may help you feel safe and calm.",
+        "question": "Which small routines keep you steady, and which ones have you outgrown?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. ரிஷப ராசி பாரம்பரியமாக நிதானம், சௌகரியம், வழக்கங்கள் ஆகியவற்றோடு தொடர்புடையது. பழக்கமான விஷயங்கள் உங்களுக்கு அமைதியையும் பாதுகாப்பையும் தரலாம்.",
+        "question": "எந்தச் சிறு வழக்கங்கள் உங்களை நிலையாக வைத்திருக்கின்றன? எவற்றை நீங்கள் கடந்து வந்துவிட்டீர்கள்?"
+      }
+    },
+    "Gemini": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Gemini is traditionally linked with curiosity, conversation and a lively mind. You may understand your feelings best by talking or writing about them.",
+        "question": "Does a feeling become clearer after you talk or write about it?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. மிதுன ராசி பாரம்பரியமாக ஆர்வம், பேச்சு, சுறுசுறுப்பான மனம் ஆகியவற்றோடு தொடர்புடையது. உணர்வுகளைப் பேசியோ எழுதியோ புரிந்துகொள்ளும் போக்கு இருக்கலாம்.",
+        "question": "ஒரு உணர்வைப் பற்றி பேசிய அல்லது எழுதிய பின் அது உங்களுக்குத் தெளிவாகிறதா?"
+      }
+    },
+    "Cancer": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Cancer is traditionally linked with care, home and memory (the Moon's own sign). Your feelings may run deep, and you may notice the mood of a place quickly.",
+        "question": "Who or what makes you feel at home, and how do you look after yourself?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. கடக ராசி பாரம்பரியமாக அன்பு, அக்கறை, வீடு, நினைவுகள் (சந்திரனின் சொந்த ராசி) ஆகியவற்றோடு தொடர்புடையது. உங்கள் உணர்வுகள் ஆழமாக இருக்கலாம்; ஓர் இடத்தின் சூழலை விரைவாக உணரலாம்.",
+        "question": "உங்களுக்கு வீடு போன்ற உணர்வைத் தருவது யார் அல்லது எது? உங்களை நீங்கள் எப்படிக் கவனித்துக்கொள்கிறீர்கள்?"
+      }
+    },
+    "Leo": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Leo is traditionally linked with warm expression, generosity and a wish to be appreciated. You may feel most at ease when your warmth is noticed.",
+        "question": "Where do you want to be seen, and where is it enough simply to be?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. சிம்ம ராசி பாரம்பரியமாக அன்பான வெளிப்பாடு, தாராள மனம், பாராட்டைத் தேடும் குணம் ஆகியவற்றோடு தொடர்புடையது. உங்கள் அன்பு கவனிக்கப்படும்போது நீங்கள் மிகவும் நிம்மதியாக உணரலாம்.",
+        "question": "எங்கே நீங்கள் கவனிக்கப்பட விரும்புகிறீர்கள்? எங்கே வெறுமனே இருப்பதே போதுமானது?"
+      }
+    },
+    "Virgo": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Virgo is traditionally linked with attention to detail and a wish to be useful. You may notice what needs fixing, including in yourself.",
+        "question": "Where could you be as kind to yourself as you are to others?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. கன்னி ராசி பாரம்பரியமாக கவனம், நுணுக்கம், பயனுள்ளவராக இருக்கும் ஆசை ஆகியவற்றோடு தொடர்புடையது. எதைச் சரிசெய்ய வேண்டும் என்பதை எளிதில் கவனிப்பீர்கள்; சில சமயம் உங்களையே அதிகம் விமர்சிக்கலாம்.",
+        "question": "பிறரிடம் காட்டும் கருணையை உங்களிடமே எங்கே காட்டலாம்?"
+      }
+    },
+    "Libra": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Libra is traditionally linked with balance, fairness and harmony in relationships. You may try to keep the peace and weigh every side.",
+        "question": "When do you keep the peace by leaving a feeling unsaid?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. துலா ராசி பாரம்பரியமாக சமநிலை, நியாயம், உறவுகளில் நல்லிணக்கம் ஆகியவற்றோடு தொடர்புடையது. அமைதியைக் காக்கவும் எல்லாப் பக்கங்களையும் எடைபோடவும் முயல்வீர்கள்.",
+        "question": "எப்போது அமைதியைக் காக்க உங்கள் உணர்வைச் சொல்லாமல் விடுகிறீர்கள்?"
+      }
+    },
+    "Scorpio": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Scorpio is traditionally linked with depth, intensity and privacy. You may feel things strongly and keep much of it to yourself.",
+        "question": "What do you keep private, and who feels safe to share it with?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. விருச்சிக ராசி பாரம்பரியமாக ஆழம், தீவிரம், தனிப்பட்ட தன்மை ஆகியவற்றோடு தொடர்புடையது. உணர்வுகளை ஆழமாக உணர்ந்து, பலவற்றை உள்ளேயே வைத்துக்கொள்ளலாம்.",
+        "question": "எதை நீங்கள் தனிமையாக வைத்திருக்கிறீர்கள்? யாரிடம் பகிர்வது பாதுகாப்பாக உணர்கிறீர்கள்?"
+      }
+    },
+    "Sagittarius": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Sagittarius is traditionally linked with optimism, freedom and a search for meaning. You may feel best when you have room to explore and learn.",
+        "question": "What gives your days a sense of meaning right now?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. தனுசு ராசி பாரம்பரியமாக நம்பிக்கை, சுதந்திரம், அர்த்தத்தைத் தேடுதல் ஆகியவற்றோடு தொடர்புடையது. ஆராயவும் கற்கவும் இடம் இருக்கும்போது நீங்கள் சிறப்பாக உணரலாம்.",
+        "question": "இப்போது உங்கள் நாட்களுக்கு அர்த்தம் தருவது எது?"
+      }
+    },
+    "Capricorn": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Capricorn is traditionally linked with reserve, responsibility and discipline. You may show care through duty more than through words.",
+        "question": "Do you allow yourself to rest without having to earn it first?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. மகர ராசி பாரம்பரியமாக அடக்கம், பொறுப்பு, ஒழுக்கம் ஆகியவற்றோடு தொடர்புடையது. அன்பைச் சொற்களை விடக் கடமையின் மூலம் வெளிப்படுத்தலாம்.",
+        "question": "சம்பாதிக்காமலே ஓய்வெடுக்க உங்களை அனுமதிக்கிறீர்களா?"
+      }
+    },
+    "Aquarius": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Aquarius is traditionally linked with independence, ideas and friendship. You may need some space to process feelings, and value freedom in closeness.",
+        "question": "How do you balance your need for space with your wish for closeness?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. கும்ப ராசி பாரம்பரியமாக சுதந்திரம், சிந்தனை, நட்பு ஆகியவற்றோடு தொடர்புடையது. உணர்வுகளைப் புரிந்துகொள்ள சிறிது தனிமை தேவைப்படலாம்; நெருக்கத்திலும் சுதந்திரத்தை மதிப்பீர்கள்.",
+        "question": "உங்களுக்கான இடத்தையும் நெருக்கத்தையும் எப்படிச் சமநிலைப்படுத்துகிறீர்கள்?"
+      }
+    },
+    "Pisces": {
+      "en": {
+        "text": "The Moon describes your emotional nature in Vedic astrology, and Pisces is traditionally linked with imagination, empathy and intuition. You may easily absorb the moods of people around you.",
+        "question": "How do you protect your energy when other people's moods weigh on you?"
+      },
+      "ta": {
+        "text": "வேத ஜோதிடத்தில் சந்திரன் உங்கள் மனநிலையையும் உணர்வுகளையும் குறிக்கிறது. மீன ராசி பாரம்பரியமாக கற்பனை, இரக்கம், உள்ளுணர்வு ஆகியவற்றோடு தொடர்புடையது. சுற்றியுள்ளவர்களின் மனநிலையை எளிதில் உள்வாங்கலாம்.",
+        "question": "பிறரின் மனநிலை உங்களை அழுத்தும்போது உங்கள் சக்தியை எப்படிப் பாதுகாக்கிறீர்கள்?"
+      }
+    }
+  }
+}

@@ -43,6 +43,26 @@
   .err { color:#c0392b; }
   summary { cursor:pointer; }
   details.topic { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  .v-line { stroke:var(--accent); stroke-width:2; }
+  .v-wave { fill:none; stroke:var(--muted); stroke-width:2; }
+  .v-moon { fill:var(--text); }
+  .v-node { fill:var(--accent); }
+  .v-glow { fill:var(--accent); opacity:.18; }
+  .v-lbl { fill:var(--text); }
+  .v-dim { fill:var(--muted); }
+  .v-ring { fill:none; stroke:var(--line); stroke-width:1.5; }
+  .v-tick { stroke:var(--line); stroke-width:1; }
+  .v-sid { stroke:var(--accent); stroke-width:3; }
+  .v-sid-dot { fill:var(--accent); }
+  .v-trop { stroke:#e8a317; stroke-width:3; }
+  .v-trop-dot { fill:#e8a317; }
+  .v-arc { fill:none; stroke:#e8a317; stroke-width:5; opacity:.5; }
+  .reflect { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:14px; }
+  .reflect h3 { margin:0 0 6px; font-size:1rem; }
+  .reflect .why { color:var(--muted); font-size:.85rem; }
+  .reflect .q { font-weight:600; }
+  .fig { margin:10px 0; }
+  .fig input[type=range] { padding:0; }
   .sum-sub { font-size:.8rem; color:var(--muted); margin-top:2px; }
 </style>
 </head>
@@ -127,7 +147,22 @@ const UI = {
     unknownNote: "Without a birth time the rising sign and houses can't be known. Planets are shown for noon. A '?' means that planet changes sign or nakshatra during that day, so it could be different, and '~' means the degree is approximate.",
     foot: "R = retrograde. Whole Sign houses. Rahu is the mean node.",
     calculating: "Calculating...",
-    learn: "Learn", nakHead: ["#","Nakshatra","Deity","Lord"], deity: "Deity", lord: "Lord"
+    learn: "Learn", nakHead: ["#","Nakshatra","Deity","Lord"], deity: "Deity", lord: "Lord",
+    reflect: "Reflection", reflectNote: "A prompt for reflection, not a prediction.",
+    why: "Why this reading", moonWhy: (s) => "Your Moon is in " + s + " (your Rasi).",
+    reflectUnsure: "Your Moon changes sign during this day, so a Moon-sign reflection needs a birth time.",
+    vis: {
+      nodesTitle: "Picture: Rahu, Ketu and eclipses",
+      sunPath: "Sun's path (ecliptic)", moonPath: "Moon's path", rahu: "Rahu", ketu: "Ketu",
+      zone: "eclipses can happen near here",
+      nodesCap: "The Moon's path is tilted about 5 degrees to the Sun's path, so the two paths cross at only two points: Rahu and Ketu. An eclipse needs the Sun and Moon to be near one of these points.",
+      solar: "Solar eclipse: new Moon in line", lunar: "Lunar eclipse: full Moon in line",
+      sun: "Sun", moon: "Moon", earth: "Earth",
+      driftTitle: "Picture: why sidereal and tropical differ",
+      year: "Year", gap: "Gap (ayanamsa)",
+      sidLegend: "Sidereal start: fixed to the stars", tropLegend: "Tropical start: spring equinox, slowly slips back",
+      driftCap: "Move the slider. Around the year 285 the two start lines were in the same place. About every 72 years the spring equinox slips back by 1 degree, so today the gap is about 24 degrees. The Lahiri ayanamsa measures this gap."
+    }
   },
   ta: {
     lagna: "லக்னம்", moonSign: "சந்திர ராசி", star: "ஜென்ம நட்சத்திரம்", sunSign: "சூரிய ராசி",
@@ -138,7 +173,22 @@ const UI = {
     unknownNote: "பிறந்த நேரம் தெரியாததால் லக்னமும் பாவங்களும் கணிக்க முடியாது. கிரகங்கள் நண்பகலுக்குக் கணக்கிடப்பட்டவை. '?' என்றால் அன்றைய நாளில் அந்தக் கிரகம் ராசி அல்லது நட்சத்திரம் மாறுகிறது. '~' என்றால் பாகை தோராயமானது.",
     foot: "(வ) = வக்ரம். சம ராசி பாவ முறை. ராகு சராசரி (mean) முனை.",
     calculating: "கணக்கிடுகிறது...",
-    learn: "அறிந்துகொள்வோம்", nakHead: ["எண்","நட்சத்திரம்","தெய்வம்","அதிபதி"], deity: "தெய்வம்", lord: "அதிபதி"
+    learn: "அறிந்துகொள்வோம்", nakHead: ["எண்","நட்சத்திரம்","தெய்வம்","அதிபதி"], deity: "தெய்வம்", lord: "அதிபதி",
+    reflect: "சிந்தனைக்கு", reflectNote: "இது சிந்தனைக்கான குறிப்பு, எதிர்காலக் கணிப்பு அல்ல.",
+    why: "இது ஏன்", moonWhy: (s) => "உங்கள் சந்திரன் " + s + " ராசியில் உள்ளது.",
+    reflectUnsure: "அன்றைய நாளில் சந்திரன் ராசி மாறுவதால், சந்திர ராசி சிந்தனைக்குப் பிறந்த நேரம் தேவை.",
+    vis: {
+      nodesTitle: "படம்: ராகு, கேது, கிரகணங்கள்",
+      sunPath: "சூரியனின் பாதை", moonPath: "சந்திரனின் பாதை", rahu: "ராகு", ketu: "கேது",
+      zone: "இங்கே கிரகணம் நிகழலாம்",
+      nodesCap: "சந்திரனின் பாதை சூரியனின் பாதையிலிருந்து சுமார் 5 பாகை சாய்ந்துள்ளது; அதனால் இரு பாதைகளும் இரண்டு புள்ளிகளில் மட்டுமே சந்திக்கின்றன: ராகு, கேது. சூரியனும் சந்திரனும் இந்தப் புள்ளிகளுக்கு அருகில் இருக்கும்போதுதான் கிரகணம் நிகழும்.",
+      solar: "சூரிய கிரகணம்: அமாவாசை, ஒரே கோட்டில்", lunar: "சந்திர கிரகணம்: பௌர்ணமி, ஒரே கோட்டில்",
+      sun: "சூரியன்", moon: "சந்திரன்", earth: "பூமி",
+      driftTitle: "படம்: நிராயணமும் சாயனமும் ஏன் வேறுபடுகின்றன",
+      year: "ஆண்டு", gap: "இடைவெளி (அயனாம்சம்)",
+      sidLegend: "நிராயணத் தொடக்கம்: நட்சத்திரங்களுடன் நிலையானது", tropLegend: "சாயனத் தொடக்கம்: வசந்த சம இரவு, மெதுவாகப் பின்னோக்கி நகர்கிறது",
+      driftCap: "ஸ்லைடரை நகர்த்துங்கள். சுமார் கி.பி. 285-ல் இரு தொடக்கப் புள்ளிகளும் ஒரே இடத்தில் இருந்தன. ஏறத்தாழ ஒவ்வொரு 72 ஆண்டுகளுக்கும் வசந்த சம இரவு 1 பாகை பின்னோக்கி நகர்கிறது; அதனால் இன்று இடைவெளி சுமார் 24 பாகை. இந்த இடைவெளியையே லஹிரி அயனாம்சம் அளக்கிறது."
+    }
   }
 };
 let lang = "en";
@@ -211,6 +261,9 @@ function cell(text) {
 let LEARN = null;
 fetch("/learn.json").then(r => r.json()).then(d => { LEARN = d; renderLearn(); if (lastData) render(lastData); }).catch(() => {});
 
+let REFL = null;
+fetch("/reflections.json").then(r => r.json()).then(d => { REFL = d; if (lastData) render(lastData); }).catch(() => {});
+
 // use the Tamil text if it has been written, otherwise fall back to English
 function pick(obj) {
   if (!obj) return "";
@@ -227,6 +280,19 @@ function renderLearn() {
   document.getElementById("learn-title").textContent = U.learn;
   const box = document.getElementById("learn");
   box.innerHTML = "";
+  const V = U.vis;
+  addPicture(box, V.nodesTitle, () => nodesSvg() + alignSvg(), V.nodesCap, true);
+  const driftFig = addPicture(box, V.driftTitle, driftSvg, V.driftCap, false);
+  const ctl = document.createElement("div");
+  const lab = document.createElement("div");
+  lab.id = "d-label"; lab.className = "note"; lab.style.textAlign = "center";
+  const rng = document.createElement("input");
+  rng.type = "range"; rng.min = 285; rng.max = 2100; rng.step = 5; rng.value = driftYear;
+  rng.setAttribute("aria-label", V.year);
+  rng.addEventListener("input", () => setDrift(Number(rng.value)));
+  ctl.appendChild(lab); ctl.appendChild(rng);
+  driftFig.appendChild(ctl);
+  setDrift(driftYear);
   if (!LEARN) return;
   LEARN.topics.forEach(t => {
     const d = document.createElement("details");
@@ -250,7 +316,7 @@ function renderLearn() {
         const tr = document.createElement("tr");
         tr.appendChild(cell(n.index + 1));
         tr.appendChild(cell(nm("naks", n.name)));
-        tr.appendChild(cell(n.deity));
+        tr.appendChild(cell(lang === "ta" && n.deity_ta ? n.deity_ta : n.deity));
         tr.appendChild(cell(nm("planets", n.lord)));
         table.appendChild(tr);
       });
@@ -259,6 +325,108 @@ function renderLearn() {
     }
     box.appendChild(d);
   });
+}
+
+// ---------- pictures ----------
+function nodesSvg() {
+  const V = UI[lang].vis;
+  const y0 = 85, A = 38, x1 = 60, per = 280;
+  const pts = [];
+  for (let x = 10; x <= 390; x += 5) {
+    const y = y0 - A * Math.sin(2 * Math.PI * (x - x1) / per);
+    pts.push((pts.length ? "L" : "M") + x + "," + y.toFixed(1));
+  }
+  const path = pts.join(" ");
+  const node = (x, label) =>
+    '<circle class="v-glow" cx="' + x + '" cy="' + y0 + '" r="26"><animate attributeName="r" values="22;30;22" dur="3s" repeatCount="indefinite"/></circle>' +
+    '<circle class="v-node" cx="' + x + '" cy="' + y0 + '" r="5"/>' +
+    '<text class="v-lbl" x="' + x + '" y="' + (y0 + 26) + '" text-anchor="middle" font-size="13" font-weight="bold">' + label + '</text>';
+  return '<svg viewBox="0 0 400 190" role="img" aria-label="' + V.nodesTitle + '" style="width:100%; max-width:460px; display:block; margin:8px auto;">' +
+    '<line class="v-line" x1="10" y1="' + y0 + '" x2="390" y2="' + y0 + '"/>' +
+    '<path class="v-wave" d="' + path + '"/>' +
+    node(60, V.rahu) + node(200, V.ketu) + node(340, V.rahu) +
+    '<line class="v-line" x1="10" y1="158" x2="30" y2="158"/><text class="v-dim" x="36" y="162" font-size="11">' + V.sunPath + '</text>' +
+    '<line class="v-wave" x1="10" y1="176" x2="30" y2="176"/><text class="v-dim" x="36" y="180" font-size="11">' + V.moonPath + '</text>' +
+    '<text class="v-dim" x="200" y="' + (y0 + 44) + '" text-anchor="middle" font-size="10">' + V.zone + '</text>' +
+    '<circle class="v-moon" r="7"><animateMotion dur="14s" repeatCount="indefinite" path="' + path + '"/></circle>' +
+    '</svg>';
+}
+
+function alignSvg() {
+  const V = UI[lang].vis;
+  const row = (y, title, a, b, c) =>
+    '<text class="v-dim" x="200" y="' + (y - 18) + '" text-anchor="middle" font-size="11">' + title + '</text>' +
+    '<line class="v-tick" x1="50" y1="' + y + '" x2="350" y2="' + y + '" stroke-dasharray="4 4"/>' +
+    [[a, 50], [b, 200], [c, 350]].map(([k, x]) => {
+      const r = k === "sun" ? 15 : (k === "earth" ? 11 : 6);
+      const cls = k === "sun" ? 'fill="#e8a317"' : (k === "earth" ? 'fill="#3b82c4"' : 'class="v-moon"');
+      return '<circle ' + cls + ' cx="' + x + '" cy="' + y + '" r="' + r + '"/>' +
+             '<text class="v-lbl" x="' + x + '" y="' + (y + 28) + '" text-anchor="middle" font-size="11">' + V[k] + '</text>';
+    }).join("");
+  return '<svg viewBox="0 0 400 190" role="img" aria-label="eclipse alignment" style="width:100%; max-width:460px; display:block; margin:8px auto;">' +
+    row(40, V.solar, "sun", "moon", "earth") + row(130, V.lunar, "sun", "earth", "moon") + '</svg>';
+}
+
+function driftSvg() {
+  const V = UI[lang].vis;
+  const cx = 200, cy = 125;
+  let s = '<svg viewBox="0 0 400 270" role="img" aria-label="' + V.driftTitle + '" style="width:100%; max-width:460px; display:block; margin:8px auto;">';
+  s += '<circle class="v-ring" cx="' + cx + '" cy="' + cy + '" r="95"/><circle class="v-ring" cx="' + cx + '" cy="' + cy + '" r="62"/>';
+  for (let i = 0; i < 12; i++) {
+    const a = i * 30 * Math.PI / 180;
+    s += '<line class="v-tick" x1="' + (cx + 62 * Math.sin(a)).toFixed(1) + '" y1="' + (cy - 62 * Math.cos(a)).toFixed(1) +
+         '" x2="' + (cx + 95 * Math.sin(a)).toFixed(1) + '" y2="' + (cy - 95 * Math.cos(a)).toFixed(1) + '"/>';
+    const m = (i * 30 + 15) * Math.PI / 180;
+    s += '<text class="v-dim" x="' + (cx + 79 * Math.sin(m)).toFixed(1) + '" y="' + (cy - 79 * Math.cos(m) + 4).toFixed(1) +
+         '" text-anchor="middle" font-size="10">' + signShort(i) + '</text>';
+  }
+  s += '<path id="d-arc" class="v-arc" d=""/>';
+  s += '<line id="d-sid" class="v-sid" x1="' + cx + '" y1="' + (cy - 55) + '" x2="' + cx + '" y2="' + (cy - 108) + '"/>';
+  s += '<circle class="v-sid-dot" cx="' + cx + '" cy="' + (cy - 108) + '" r="5"/>';
+  s += '<line id="d-trop" class="v-trop" x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + cy + '"/>';
+  s += '<circle id="d-trop-dot" class="v-trop-dot" cx="' + cx + '" cy="' + cy + '" r="5"/>';
+  s += '<text id="d-center" class="v-lbl" x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="12" font-weight="bold"></text>';
+  s += '<circle class="v-sid-dot" cx="18" cy="234" r="5"/><text class="v-lbl" x="30" y="238" font-size="11">' + V.sidLegend + '</text>';
+  s += '<circle class="v-trop-dot" cx="18" cy="256" r="5"/><text class="v-lbl" x="30" y="260" font-size="11">' + V.tropLegend + '</text>';
+  return s + '</svg>';
+}
+
+let driftYear = 2026;
+function setDrift(year) {
+  driftYear = year;
+  const gap = Math.max(0, (year - 285) / 71.6);
+  const cx = 200, cy = 125, rOut = 108, rArc = 100;
+  const pt = (r, deg) => { const a = deg * Math.PI / 180; return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; };
+  const [tx, ty] = pt(rOut, -gap);
+  const [tx0, ty0] = pt(55, -gap);
+  const set = (id, attrs) => { const el = document.getElementById(id); if (el) for (const k in attrs) el.setAttribute(k, attrs[k]); };
+  set("d-trop", { x1: tx0.toFixed(1), y1: ty0.toFixed(1), x2: tx.toFixed(1), y2: ty.toFixed(1) });
+  set("d-trop-dot", { cx: tx.toFixed(1), cy: ty.toFixed(1) });
+  const [ax, ay] = pt(rArc, -gap), [bx, by] = pt(rArc, 0);
+  set("d-arc", { d: gap < 0.05 ? "" : "M" + ax.toFixed(1) + "," + ay.toFixed(1) + " A" + rArc + "," + rArc + " 0 0 1 " + bx.toFixed(1) + "," + by.toFixed(1) });
+  const c = document.getElementById("d-center");
+  if (c) c.textContent = gap.toFixed(1) + "\u00B0";
+  const lab = document.getElementById("d-label");
+  if (lab) lab.textContent = UI[lang].vis.year + " " + year + "   |   " + UI[lang].vis.gap + ": ~" + gap.toFixed(1) + "\u00B0";
+}
+
+function addPicture(box, title, build, caption, open) {
+  const d = document.createElement("details");
+  d.className = "topic";
+  if (open) d.open = true;
+  const s = document.createElement("summary");
+  s.textContent = title;
+  d.appendChild(s);
+  const fig = document.createElement("div");
+  fig.className = "fig";
+  fig.innerHTML = build();
+  d.appendChild(fig);
+  const p = document.createElement("p");
+  p.className = "note";
+  p.textContent = caption;
+  d.appendChild(p);
+  box.appendChild(d);
+  return fig;
 }
 
 // ---------- summary card ----------
@@ -272,7 +440,7 @@ function summaryHtml(data) {
     [U.lagna, data.lagna ? nm("signs", data.lagna.sign) : U.needsTime],
     [U.moonSign, nm("signs", moon.sign) + (moonSure ? "" : " ?")],
     [U.star, nm("naks", moon.nakshatra) + (starSure ? ", " + U.pada + " " + moon.pada : " ?"),
-      (starSure && nakInfo(moon.nakshatra)) ? U.deity + ": " + nakInfo(moon.nakshatra).deity + " \u00B7 " + U.lord + ": " + nm("planets", nakInfo(moon.nakshatra).lord) : ""],
+      (starSure && nakInfo(moon.nakshatra)) ? U.deity + ": " + (lang === "ta" && nakInfo(moon.nakshatra).deity_ta ? nakInfo(moon.nakshatra).deity_ta : nakInfo(moon.nakshatra).deity) + " \u00B7 " + U.lord + ": " + nm("planets", nakInfo(moon.nakshatra).lord) : ""],
     [U.sunSign, nm("signs", sun.sign)],
   ];
   let s = '<div class="summary">';
@@ -372,6 +540,40 @@ document.getElementById("lang").addEventListener("change", (e) => {
   if (lastData) render(lastData);
 });
 
+// ---------- reflection (Moon sign) ----------
+function reflectionBlock(data) {
+  const U = UI[lang];
+  if (!REFL) return null;
+  const moon = data.planets.Moon;
+  const box = document.createElement("div");
+  box.className = "reflect";
+  const h = document.createElement("h3");
+  h.textContent = U.reflect;
+  box.appendChild(h);
+  if (data.time_known === false && moon.sign_certain === false) {
+    const p = document.createElement("p");
+    p.className = "note";
+    p.textContent = U.reflectUnsure;
+    box.appendChild(p);
+    return box;
+  }
+  const entry = REFL.moon[moon.sign];
+  if (!entry) return null;
+  const e = entry[lang] && entry[lang].text ? entry[lang] : entry.en;
+  const p = document.createElement("p");
+  p.textContent = e.text;
+  box.appendChild(p);
+  const q = document.createElement("p");
+  q.className = "q";
+  q.textContent = e.question;
+  box.appendChild(q);
+  const why = document.createElement("p");
+  why.className = "why";
+  why.textContent = U.why + ": " + U.moonWhy(nm("signs", moon.sign)) + " " + U.reflectNote;
+  box.appendChild(why);
+  return box;
+}
+
 // ---------- draw the result ----------
 function render(data) {
   const U = UI[lang];
@@ -382,6 +584,9 @@ function render(data) {
   const sumDiv = document.createElement("div");
   sumDiv.innerHTML = summaryHtml(data);
   card.appendChild(sumDiv);
+
+  const refl = reflectionBlock(data);
+  if (refl) card.appendChild(refl);
 
   const h = document.createElement("h2");
   if (data.lagna) {

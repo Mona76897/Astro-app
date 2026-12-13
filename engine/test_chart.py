@@ -140,3 +140,16 @@ def test_home_page_loads():
     assert r.status_code == 200
     assert "Birth chart" in r.text
     assert "How it works" in r.text
+
+def test_reflections_are_safe_and_complete():
+    from chart import SIGNS
+    d = TestClient(app).get("/reflections.json").json()["moon"]
+    assert list(d.keys()) == SIGNS
+    banned_en = ["you will", "will happen", "definitely", "guaranteed", "certain to", "death",
+                 "die ", "disease", "illness", "divorce", "accident", "lose money", "bad luck", "cursed", "doom"]
+    banned_ta = ["நிச்சயம்", "மரணம்", "நோய்", "விவாகரத்து", "விபத்து", "சாபம்"]
+    for s, e in d.items():
+        for lang, banned in (("en", banned_en), ("ta", banned_ta)):
+            t = (e[lang]["text"] + " " + e[lang]["question"]).lower()
+            assert e[lang]["text"] and e[lang]["question"], (s, lang)
+            assert not any(b in t for b in banned), (s, lang)
