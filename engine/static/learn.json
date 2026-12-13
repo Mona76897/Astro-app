@@ -1,0 +1,237 @@
+{
+  "topics": [
+    {
+      "id": "rahu-ketu",
+      "title": {
+        "en": "Rahu and Ketu",
+        "ta": ""
+      },
+      "body": {
+        "en": [
+          "In astronomy, Rahu and Ketu are the two points where the Moon's path crosses the Sun's path (the ecliptic). They are always exactly opposite each other, and they move slowly backward through the zodiac, taking about 18.6 years to go all the way round. Eclipses happen when the Sun and Moon are near these points, which is why they became so important in tradition.",
+          "In the Puranic story of the churning of the ocean (Samudra Manthan), the asura Svarbhanu disguised himself as a god and drank some of the nectar of immortality. The Sun and Moon noticed and told Vishnu, who cut off his head. The head became Rahu and the body became Ketu, and tradition says they chase the Sun and Moon, which is how eclipses are explained.",
+          "Traditionally Rahu is linked with worldly desire, ambition and the unconventional, and Ketu with detachment and letting go. These are traditional ideas, not predictions."
+        ],
+        "ta": []
+      }
+    },
+    {
+      "id": "elements",
+      "title": {
+        "en": "The four elements of the signs",
+        "ta": ""
+      },
+      "body": {
+        "en": [
+          "The twelve signs are grouped into four elements. Fire: Aries, Leo, Sagittarius. Earth: Taurus, Virgo, Capricorn. Air: Gemini, Libra, Aquarius. Water: Cancer, Scorpio, Pisces.",
+          "Traditionally fire signs are linked with energy and initiative, earth with steadiness and practicality, air with thought and communication, and water with feeling and intuition."
+        ],
+        "ta": []
+      }
+    },
+    {
+      "id": "zodiac",
+      "title": {
+        "en": "Where the zodiac comes from",
+        "ta": ""
+      },
+      "body": {
+        "en": [
+          "The zodiac divides the Sun's yearly path into twelve parts of 30 degrees each. Historians trace this system to Babylonian astronomy around the 5th century BCE. It later spread to Greece and India, where it combined with the older nakshatra system. Scholars differ on how much each culture borrowed."
+        ],
+        "ta": []
+      }
+    },
+    {
+      "id": "sidereal",
+      "title": {
+        "en": "Sidereal and tropical, and the ayanamsa",
+        "ta": ""
+      },
+      "body": {
+        "en": [
+          "The tropical zodiac starts at the spring equinox and follows the seasons. The sidereal zodiac is fixed to the stars. Because the Earth's axis wobbles very slowly, the two starting points have drifted apart. The gap is called the ayanamsa and is about 24 degrees today.",
+          "This app uses the sidereal zodiac with the Lahiri ayanamsa, which is the usual choice in India."
+        ],
+        "ta": []
+      }
+    },
+    {
+      "id": "nakshatras",
+      "title": {
+        "en": "The 27 nakshatras",
+        "ta": ""
+      },
+      "body": {
+        "en": [
+          "Each of the 27 nakshatras spans 13 degrees 20 minutes of the zodiac and has four padas of 3 degrees 20 minutes. Each has a ruling deity and a planetary lord. The Moon's nakshatra at birth sets the starting point of the Vimshottari dasha timing system. Some traditions name a few deities differently."
+        ],
+        "ta": []
+      }
+    }
+  ],
+  "nakshatras": [
+    {
+      "index": 0,
+      "name": "Ashwini",
+      "deity": "Ashwini Kumaras",
+      "lord": "Ketu"
+    },
+    {
+      "index": 1,
+      "name": "Bharani",
+      "deity": "Yama",
+      "lord": "Venus"
+    },
+    {
+      "index": 2,
+      "name": "Krittika",
+      "deity": "Agni",
+      "lord": "Sun"
+    },
+    {
+      "index": 3,
+      "name": "Rohini",
+      "deity": "Brahma (Prajapati)",
+      "lord": "Moon"
+    },
+    {
+      "index": 4,
+      "name": "Mrigashira",
+      "deity": "Soma",
+      "lord": "Mars"
+    },
+    {
+      "index": 5,
+      "name": "Ardra",
+      "deity": "Rudra",
+      "lord": "Rahu"
+    },
+    {
+      "index": 6,
+      "name": "Punarvasu",
+      "deity": "Aditi",
+      "lord": "Jupiter"
+    },
+    {
+      "index": 7,
+      "name": "Pushya",
+      "deity": "Brihaspati",
+      "lord": "Saturn"
+    },
+    {
+      "index": 8,
+      "name": "Ashlesha",
+      "deity": "Nagas (Sarpa)",
+      "lord": "Mercury"
+    },
+    {
+      "index": 9,
+      "name": "Magha",
+      "deity": "Pitris (ancestors)",
+      "lord": "Ketu"
+    },
+    {
+      "index": 10,
+      "name": "Purva Phalguni",
+      "deity": "Bhaga",
+      "lord": "Venus"
+    },
+    {
+      "index": 11,
+      "name": "Uttara Phalguni",
+      "deity": "Aryaman",
+      "lord": "Sun"
+    },
+    {
+      "index": 12,
+      "name": "Hasta",
+      "deity": "Savitar",
+      "lord": "Moon"
+    },
+    {
+      "index": 13,
+      "name": "Chitra",
+      "deity": "Tvashtar (Vishvakarma)",
+      "lord": "Mars"
+    },
+    {
+      "index": 14,
+      "name": "Swati",
+      "deity": "Vayu",
+      "lord": "Rahu"
+    },
+    {
+      "index": 15,
+      "name": "Vishakha",
+      "deity": "Indra and Agni",
+      "lord": "Jupiter"
+    },
+    {
+      "index": 16,
+      "name": "Anuradha",
+      "deity": "Mitra",
+      "lord": "Saturn"
+    },
+    {
+      "index": 17,
+      "name": "Jyeshtha",
+      "deity": "Indra",
+      "lord": "Mercury"
+    },
+    {
+      "index": 18,
+      "name": "Mula",
+      "deity": "Nirriti",
+      "lord": "Ketu"
+    },
+    {
+      "index": 19,
+      "name": "Purva Ashadha",
+      "deity": "Apas (waters)",
+      "lord": "Venus"
+    },
+    {
+      "index": 20,
+      "name": "Uttara Ashadha",
+      "deity": "Vishvadevas",
+      "lord": "Sun"
+    },
+    {
+      "index": 21,
+      "name": "Shravana",
+      "deity": "Vishnu",
+      "lord": "Moon"
+    },
+    {
+      "index": 22,
+      "name": "Dhanishta",
+      "deity": "The eight Vasus",
+      "lord": "Mars"
+    },
+    {
+      "index": 23,
+      "name": "Shatabhisha",
+      "deity": "Varuna",
+      "lord": "Rahu"
+    },
+    {
+      "index": 24,
+      "name": "Purva Bhadrapada",
+      "deity": "Aja Ekapada",
+      "lord": "Jupiter"
+    },
+    {
+      "index": 25,
+      "name": "Uttara Bhadrapada",
+      "deity": "Ahir Budhnya",
+      "lord": "Saturn"
+    },
+    {
+      "index": 26,
+      "name": "Revati",
+      "deity": "Pushan",
+      "lord": "Mercury"
+    }
+  ]
+}

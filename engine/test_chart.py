@@ -117,6 +117,7 @@ def test_home_page_loads():
     r = client.get("/")
     assert r.status_code == 200
     assert "Birth chart" in r.text
+    assert "தமிழ்" in r.text
 
 def test_timezone_for():
     from places import timezone_for
@@ -132,3 +133,10 @@ def test_places_endpoint(monkeypatch):
     r = TestClient(app).get("/places", params={"q": "Coimbatore"})
     assert r.status_code == 200
     assert r.json()[0]["timezone"] == "Asia/Kolkata"
+
+def test_home_page_loads():
+    client = TestClient(app)
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "Birth chart" in r.text
+    assert "How it works" in r.text

@@ -10,13 +10,16 @@
     :root { --bg:#16151c; --text:#ecebf2; --muted:#9c9aa8; --card:#1f1e27; --line:#33313d; --accent:#a58bff; }
   }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family: system-ui, sans-serif; line-height:1.5; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family: system-ui, "Noto Sans Tamil", "Latha", sans-serif; line-height:1.5; }
   main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .top select { width:auto; padding:6px 10px; font-size:.9rem; }
   h1 { font-size: 1.6rem; margin-bottom: .2rem; }
   p.sub { color: var(--muted); margin-top: 0; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
   label { display:block; font-size:.85rem; color:var(--muted); margin-top:12px; }
-  input { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:8px;
+  input, select { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:8px;
           background:var(--bg); color:var(--text); }
   .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .check { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:.95rem; }
@@ -27,14 +30,34 @@
   table { border-collapse: collapse; width:100%; min-width:480px; }
   th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); font-size:.95rem; }
   th { color:var(--muted); font-weight:600; font-size:.8rem; text-transform:uppercase; }
+  .si-cell { fill:none; stroke:var(--muted); stroke-width:1.5; }
+  .si-txt { fill:var(--text); }
+  .si-sign { fill:var(--muted); }
+  .si-asc { stroke:var(--accent); }
+  .si-asc-t { fill:var(--accent); }
+  .summary { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px; }
+  .sum-item { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .sum-k { font-size:.75rem; color:var(--muted); }
+  .sum-v { font-size:1.05rem; font-weight:600; }
   .note { color:var(--muted); font-size:.9rem; }
   .err { color:#c0392b; }
+  summary { cursor:pointer; }
+  details.topic { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  .sum-sub { font-size:.8rem; color:var(--muted); margin-top:2px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Birth chart</h1>
-  <p class="sub">Vedic (sidereal, Lahiri). A tool for reflection, not a prediction of your future.</p>
+  <div class="top">
+    <div>
+      <h1>Birth chart</h1>
+      <p class="sub">Vedic (sidereal, Lahiri). A tool for reflection, not a prediction of your future.</p>
+    </div>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option>
+      <option value="ta">தமிழ்</option>
+    </select>
+  </div>
 
   <div class="card">
     <form id="f">
@@ -43,7 +66,7 @@
         <div><label for="time">Birth time</label><input id="time" type="time" value="06:30"></div>
       </div>
       <div class="check"><input id="unknown" type="checkbox"><label for="unknown" style="margin:0;color:inherit">I don't know my birth time</label></div>
-       <label for="place">Birth place</label>
+      <label for="place">Birth place</label>
       <div style="display:flex; gap:8px;">
         <input id="place" placeholder="e.g. Coimbatore" autocomplete="off">
         <button type="button" id="find" style="margin:0; width:auto; padding:10px 16px;">Find</button>
@@ -60,15 +83,78 @@
   </div>
 
   <div id="out"></div>
+
+  <details class="card" id="how">
+    <summary><strong>How it works</strong></summary>
+    <p><strong>What this is.</strong> A tool for reflection. It shows where the planets were at the moment of birth. It does not predict your future, and it makes no claims about health, money or relationships.</p>
+    <p><strong>Settings used.</strong> Sidereal zodiac with the Lahiri ayanamsa, Whole Sign houses, and the mean node for Rahu (Ketu is opposite Rahu). Planet positions are measured from the centre of the Earth and come from the Swiss Ephemeris. Other programs can differ by a few arcminutes because of small differences in settings.</p>
+    <p><strong>Birth time.</strong> The Lagna (rising sign) changes sign about every two hours, so the houses are only as accurate as the birth time. If you don't know it, we show no Lagna or houses. A "?" means that planet changes sign or nakshatra during that day, and "~" means the degree is approximate.</p>
+    <p><strong>Your data.</strong> We don't save your birth details in a database. The place name you search for is sent to OpenStreetMap to find its coordinates.</p>
+  </details>
+
+  <details class="card" id="learn-card">
+    <summary><strong id="learn-title">Learn</strong></summary>
+    <div id="learn"></div>
+  </details>
 </main>
 
 <script>
-const f = document.getElementById("f");
-const out = document.getElementById("out");
-const unknown = document.getElementById("unknown");
-const timeInput = document.getElementById("time");
+// ---------- names in English and Tamil ----------
+const SIGNS_EN = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const SIGNS_TA = ["மேஷம்","ரிஷபம்","மிதுனம்","கடகம்","சிம்மம்","கன்னி","துலாம்","விருச்சிகம்","தனுசு","மகரம்","கும்பம்","மீனம்"];
+const SIGN_SHORT_EN = ["Ari","Tau","Gem","Can","Leo","Vir","Lib","Sco","Sag","Cap","Aqu","Pis"];
+const SIGN_SHORT_TA = ["மேஷ","ரிஷ","மிது","கடக","சிம்","கன்","துலா","விருச்","தனு","மகர","கும்","மீன"];
 
-unknown.addEventListener("change", () => { timeInput.disabled = unknown.checked; });
+const PLANETS_EN = ["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"];
+const PLANETS_TA = ["சூரியன்","சந்திரன்","செவ்வாய்","புதன்","குரு","சுக்கிரன்","சனி","ராகு","கேது"];
+const ABBR_EN = ["Su","Mo","Ma","Me","Ju","Ve","Sa","Ra","Ke"];
+const ABBR_TA = ["சூ","சந்","செ","பு","கு","சு","சனி","ரா","கே"];
+
+const NAKS_EN = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha",
+  "Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula",
+  "Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+const NAKS_TA = ["அசுவினி","பரணி","கார்த்திகை","ரோகிணி","மிருகசீரிடம்","திருவாதிரை","புனர்பூசம்","பூசம்","ஆயில்யம்","மகம்",
+  "பூரம்","உத்திரம்","அஸ்தம்","சித்திரை","சுவாதி","விசாகம்","அனுஷம்","கேட்டை","மூலம்",
+  "பூராடம்","உத்திராடம்","திருவோணம்","அவிட்டம்","சதயம்","பூரட்டாதி","உத்திரட்டாதி","ரேவதி"];
+
+const UI = {
+  en: {
+    lagna: "Lagna (rising sign)", moonSign: "Moon sign (Rasi)", star: "Birth star (Nakshatra)", sunSign: "Sun sign",
+    needsTime: "needs birth time", pada: "pada",
+    lagnaHead: "Lagna", noLagnaHead: "Lagna and houses: not available without a birth time",
+    head: ["Planet","Sign","Degree","Nakshatra","Pada","House",""],
+    retro: "(R)", asc: "Asc", chartName: "Rasi chart", chartNoLagna: "Rasi chart (no Lagna)", chartSub: "Lahiri, Whole Sign",
+    unknownNote: "Without a birth time the rising sign and houses can't be known. Planets are shown for noon. A '?' means that planet changes sign or nakshatra during that day, so it could be different, and '~' means the degree is approximate.",
+    foot: "R = retrograde. Whole Sign houses. Rahu is the mean node.",
+    calculating: "Calculating...",
+    learn: "Learn", nakHead: ["#","Nakshatra","Deity","Lord"], deity: "Deity", lord: "Lord"
+  },
+  ta: {
+    lagna: "லக்னம்", moonSign: "சந்திர ராசி", star: "ஜென்ம நட்சத்திரம்", sunSign: "சூரிய ராசி",
+    needsTime: "பிறந்த நேரம் தேவை", pada: "பாதம்",
+    lagnaHead: "லக்னம்", noLagnaHead: "பிறந்த நேரம் இல்லாமல் லக்னம், பாவங்களைக் கணிக்க முடியாது",
+    head: ["கிரகம்","ராசி","பாகை","நட்சத்திரம்","பாதம்","பாவம்",""],
+    retro: "(வ)", asc: "லக்", chartName: "ராசி கட்டம்", chartNoLagna: "ராசி கட்டம் (லக்னம் இல்லை)", chartSub: "லஹிரி, சம ராசி பாவம்",
+    unknownNote: "பிறந்த நேரம் தெரியாததால் லக்னமும் பாவங்களும் கணிக்க முடியாது. கிரகங்கள் நண்பகலுக்குக் கணக்கிடப்பட்டவை. '?' என்றால் அன்றைய நாளில் அந்தக் கிரகம் ராசி அல்லது நட்சத்திரம் மாறுகிறது. '~' என்றால் பாகை தோராயமானது.",
+    foot: "(வ) = வக்ரம். சம ராசி பாவ முறை. ராகு சராசரி (mean) முனை.",
+    calculating: "கணக்கிடுகிறது...",
+    learn: "அறிந்துகொள்வோம்", nakHead: ["எண்","நட்சத்திரம்","தெய்வம்","அதிபதி"], deity: "தெய்வம்", lord: "அதிபதி"
+  }
+};
+let lang = "en";
+let lastData = null;
+
+function zip(a, b) { const m = {}; a.forEach((k, i) => { m[k] = b[i]; }); return m; }
+const MAPS = {
+  signs: zip(SIGNS_EN, SIGNS_TA),
+  planets: zip(PLANETS_EN, PLANETS_TA),
+  naks: zip(NAKS_EN, NAKS_TA),
+};
+function nm(kind, en) { return lang === "ta" ? (MAPS[kind][en] || en) : en; }
+function abbr(en) { const i = PLANETS_EN.indexOf(en); return (lang === "ta" ? ABBR_TA : ABBR_EN)[i]; }
+function signShort(i) { return (lang === "ta" ? SIGN_SHORT_TA : SIGN_SHORT_EN)[i]; }
+
+// ---------- place search ----------
 const place = document.getElementById("place");
 const matches = document.getElementById("matches");
 
@@ -102,6 +188,13 @@ async function findPlace() {
 document.getElementById("find").addEventListener("click", findPlace);
 place.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); findPlace(); } });
 
+// ---------- helpers ----------
+const f = document.getElementById("f");
+const out = document.getElementById("out");
+const unknown = document.getElementById("unknown");
+const timeInput = document.getElementById("time");
+unknown.addEventListener("change", () => { timeInput.disabled = unknown.checked; });
+
 function dm(x) {
   const d = Math.floor(x);
   const m = Math.floor((x - d) * 60);
@@ -114,9 +207,133 @@ function cell(text) {
   return td;
 }
 
+// ---------- learn section (content comes from learn.json) ----------
+let LEARN = null;
+fetch("/learn.json").then(r => r.json()).then(d => { LEARN = d; renderLearn(); if (lastData) render(lastData); }).catch(() => {});
+
+// use the Tamil text if it has been written, otherwise fall back to English
+function pick(obj) {
+  if (!obj) return "";
+  const v = obj[lang];
+  if (Array.isArray(v)) return v.length ? v : obj.en;
+  return v ? v : obj.en;
+}
+function nakInfo(enName) {
+  return LEARN ? LEARN.nakshatras.find(n => n.name === enName) : null;
+}
+
+function renderLearn() {
+  const U = UI[lang];
+  document.getElementById("learn-title").textContent = U.learn;
+  const box = document.getElementById("learn");
+  box.innerHTML = "";
+  if (!LEARN) return;
+  LEARN.topics.forEach(t => {
+    const d = document.createElement("details");
+    d.className = "topic";
+    const s = document.createElement("summary");
+    s.textContent = pick(t.title);
+    d.appendChild(s);
+    pick(t.body).forEach(par => {
+      const p = document.createElement("p");
+      p.textContent = par;
+      d.appendChild(p);
+    });
+    if (t.id === "nakshatras") {
+      const wrap = document.createElement("div");
+      wrap.className = "scroll";
+      const table = document.createElement("table");
+      const head = document.createElement("tr");
+      U.nakHead.forEach(x => { const th = document.createElement("th"); th.textContent = x; head.appendChild(th); });
+      table.appendChild(head);
+      LEARN.nakshatras.forEach(n => {
+        const tr = document.createElement("tr");
+        tr.appendChild(cell(n.index + 1));
+        tr.appendChild(cell(nm("naks", n.name)));
+        tr.appendChild(cell(n.deity));
+        tr.appendChild(cell(nm("planets", n.lord)));
+        table.appendChild(tr);
+      });
+      wrap.appendChild(table);
+      d.appendChild(wrap);
+    }
+    box.appendChild(d);
+  });
+}
+
+// ---------- summary card ----------
+function summaryHtml(data) {
+  const U = UI[lang];
+  const moon = data.planets.Moon;
+  const sun = data.planets.Sun;
+  const moonSure = data.time_known !== false || moon.sign_certain !== false;
+  const starSure = data.time_known !== false || moon.nakshatra_certain !== false;
+  const items = [
+    [U.lagna, data.lagna ? nm("signs", data.lagna.sign) : U.needsTime],
+    [U.moonSign, nm("signs", moon.sign) + (moonSure ? "" : " ?")],
+    [U.star, nm("naks", moon.nakshatra) + (starSure ? ", " + U.pada + " " + moon.pada : " ?"),
+      (starSure && nakInfo(moon.nakshatra)) ? U.deity + ": " + nakInfo(moon.nakshatra).deity + " \u00B7 " + U.lord + ": " + nm("planets", nakInfo(moon.nakshatra).lord) : ""],
+    [U.sunSign, nm("signs", sun.sign)],
+  ];
+  let s = '<div class="summary">';
+  for (const [k, v, sub] of items) {
+    s += '<div class="sum-item"><div class="sum-k">' + k + '</div><div class="sum-v">' + v + '</div>' +
+         (sub ? '<div class="sum-sub">' + sub + '</div>' : '') + '</div>';
+  }
+  return s + '</div>';
+}
+
+// ---------- South Indian chart ----------
+// Each sign always sits in the same box. [column, row]
+const SI_GRID = {
+  11:[0,0], 0:[1,0], 1:[2,0], 2:[3,0],
+  10:[0,1],                    3:[3,1],
+   9:[0,2],                    4:[3,2],
+   8:[0,3], 7:[1,3], 6:[2,3], 5:[3,3]
+};
+
+function southIndianSvg(data) {
+  const U = UI[lang];
+  const S = 100;
+  const lagnaIdx = data.lagna ? SIGNS_EN.indexOf(data.lagna.sign) : -1;
+
+  const bySign = {};
+  for (const [name, p] of Object.entries(data.planets)) {
+    const idx = SIGNS_EN.indexOf(p.sign);
+    let label = abbr(name) + (p.retrograde ? U.retro : "");
+    if (data.time_known === false && p.sign_certain === false) label += "?";
+    (bySign[idx] = bySign[idx] || []).push(label);
+  }
+
+  let s = '<svg viewBox="0 0 400 400" role="img" aria-label="South Indian style birth chart" ' +
+          'style="width:100%; max-width:420px; display:block; margin:12px auto;">';
+  for (const [idxStr, [col, row]] of Object.entries(SI_GRID)) {
+    const idx = Number(idxStr);
+    const x = col * S, y = row * S;
+    s += '<rect class="si-cell" x="' + x + '" y="' + y + '" width="' + S + '" height="' + S + '"/>';
+    s += '<text class="si-sign" x="' + (x + S - 4) + '" y="' + (y + S - 5) + '" text-anchor="end" font-size="10">' + signShort(idx) + '</text>';
+    if (idx === lagnaIdx) {
+      s += '<line class="si-asc" x1="' + x + '" y1="' + y + '" x2="' + (x + 26) + '" y2="' + (y + 26) + '" stroke-width="2"/>';
+      s += '<text class="si-asc-t" x="' + (x + 5) + '" y="' + (y + 40) + '" font-size="11" font-weight="bold">' + U.asc + '</text>';
+    }
+    const items = bySign[idx] || [];
+    items.forEach((label, i) => {
+      const px = x + 8 + (i % 2) * 46;
+      const py = y + (idx === lagnaIdx ? 58 : 38) + Math.floor(i / 2) * 18;
+      s += '<text class="si-txt" x="' + px + '" y="' + py + '" font-size="14">' + label + '</text>';
+    });
+  }
+  const note = data.lagna ? U.chartName : U.chartNoLagna;
+  s += '<text class="si-txt" x="200" y="195" text-anchor="middle" font-size="16" font-weight="bold">' + note + '</text>';
+  s += '<text class="si-sign" x="200" y="217" text-anchor="middle" font-size="12">' + U.chartSub + '</text>';
+  s += '</svg>';
+  return s;
+}
+
+// ---------- form submit ----------
 f.addEventListener("submit", async (e) => {
   e.preventDefault();
-  out.textContent = "Calculating...";
+  out.textContent = UI[lang].calculating;
   const body = {
     birth_date: document.getElementById("date").value,
     timezone: document.getElementById("tz").value.trim(),
@@ -140,23 +357,38 @@ f.addEventListener("submit", async (e) => {
       out.appendChild(p);
       return;
     }
+    lastData = data;
     render(data);
   } catch (err) {
     out.textContent = "Something went wrong. Is the server running?";
   }
 });
 
+// ---------- language switch ----------
+document.getElementById("lang").addEventListener("change", (e) => {
+  lang = e.target.value;
+  document.documentElement.lang = lang;
+  renderLearn();
+  if (lastData) render(lastData);
+});
+
+// ---------- draw the result ----------
 function render(data) {
+  const U = UI[lang];
   out.innerHTML = "";
   const card = document.createElement("div");
   card.className = "card";
 
+  const sumDiv = document.createElement("div");
+  sumDiv.innerHTML = summaryHtml(data);
+  card.appendChild(sumDiv);
+
   const h = document.createElement("h2");
   if (data.lagna) {
-    h.textContent = "Lagna: " + data.lagna.sign + " " + dm(data.lagna.degree) +
-      " (" + data.lagna.nakshatra + ", pada " + data.lagna.pada + ")";
+    h.textContent = U.lagnaHead + ": " + nm("signs", data.lagna.sign) + " " + dm(data.lagna.degree) +
+      " (" + nm("naks", data.lagna.nakshatra) + ", " + U.pada + " " + data.lagna.pada + ")";
   } else {
-    h.textContent = "Lagna and houses: not available without a birth time";
+    h.textContent = U.noLagnaHead;
   }
   h.style.fontSize = "1.1rem";
   card.appendChild(h);
@@ -164,8 +396,7 @@ function render(data) {
   if (!data.time_known) {
     const n = document.createElement("p");
     n.className = "note";
-    n.textContent = "Without a birth time the rising sign and houses can't be known. " +
-      "Planets are shown for noon. A '?' means that planet changes sign or nakshatra during that day, so it could be different.";
+    n.textContent = U.unknownNote;
     card.appendChild(n);
   }
 
@@ -173,7 +404,7 @@ function render(data) {
   wrap.className = "scroll";
   const table = document.createElement("table");
   const head = document.createElement("tr");
-  ["Planet", "Sign", "Degree", "Nakshatra", "Pada", "House", ""].forEach(t => {
+  U.head.forEach(t => {
     const th = document.createElement("th"); th.textContent = t; head.appendChild(th);
   });
   table.appendChild(head);
@@ -182,21 +413,28 @@ function render(data) {
     const tr = document.createElement("tr");
     const uncertainSign = data.time_known === false && p.sign_certain === false;
     const uncertainNak = data.time_known === false && p.nakshatra_certain === false;
-    tr.appendChild(cell(name));
-    tr.appendChild(cell(p.sign + (uncertainSign ? " ?" : "")));
-    tr.appendChild(cell(dm(p.degree)));
-    tr.appendChild(cell(p.nakshatra + (uncertainNak ? " ?" : "")));
+    tr.appendChild(cell(nm("planets", name)));
+    tr.appendChild(cell(nm("signs", p.sign) + (uncertainSign ? " ?" : "")));
+    const degText = data.time_known === false
+      ? (uncertainSign ? "-" : "~" + dm(p.degree))
+      : dm(p.degree);
+    tr.appendChild(cell(degText));
+    tr.appendChild(cell(nm("naks", p.nakshatra) + (uncertainNak ? " ?" : "")));
     tr.appendChild(cell(uncertainNak ? "?" : p.pada));
     tr.appendChild(cell(p.house == null ? "-" : p.house));
-    tr.appendChild(cell(p.retrograde ? "R" : ""));
+    tr.appendChild(cell(p.retrograde ? (lang === "ta" ? "வ" : "R") : ""));
     table.appendChild(tr);
   }
   wrap.appendChild(table);
   card.appendChild(wrap);
 
+  const chartDiv = document.createElement("div");
+  chartDiv.innerHTML = southIndianSvg(data);
+  card.appendChild(chartDiv);
+
   const foot = document.createElement("p");
   foot.className = "note";
-  foot.textContent = "R = retrograde. Whole Sign houses. Rahu is the mean node.";
+  foot.textContent = U.foot;
   card.appendChild(foot);
   out.appendChild(card);
 }

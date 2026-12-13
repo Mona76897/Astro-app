@@ -50,3 +50,18 @@ def places(q: str = Query(min_length=2, max_length=100)):
         return list(search_places(q.strip()))
     except Exception:
         raise HTTPException(status_code=502, detail="Place search is unavailable right now")
+
+LEARN_FILE = Path(__file__).parent / "static" / "learn.json"
+
+
+@app.get("/learn.json", include_in_schema=False)
+def learn_content():
+    return FileResponse(LEARN_FILE, media_type="application/json")
+
+def test_learn_content():
+    from chart import NAKSHATRAS
+    r = TestClient(app).get("/learn.json")
+    assert r.status_code == 200
+    data = r.json()
+    assert [n["name"] for n in data["nakshatras"]] == NAKSHATRAS
+    assert data["nakshatras"][26]["lord"] == "Mercury"
