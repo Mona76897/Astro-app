@@ -4,50 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Astro: your birth chart</title>
+<meta name="description" content="A free, honest Vedic birth chart in English and Tamil. A tool for reflection, not a prediction of your future.">
+<meta name="theme-color" content="#0b0a1f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Astro: your birth chart">
+<meta property="og:description" content="A free, honest Vedic birth chart in English and Tamil. A tool for reflection, not a prediction of your future.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a1f'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f2c15a'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <style>
-  :root { --bg:#fafaf7; --text:#1e1e24; --muted:#6b6b76; --card:#ffffff; --line:#e3e3dc; --accent:#5b3fa0; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#16151c; --text:#ecebf2; --muted:#9c9aa8; --card:#1f1e27; --line:#33313d; --accent:#a58bff; }
+  :root {
+    --bg:#0b0a1f; --text:#ecebf6; --muted:#aaa8c6; --card:rgba(24,21,58,.72); --field:rgba(9,8,30,.75);
+    --line:rgba(165,139,255,.24); --accent:#a58bff; --gold:#f2c15a;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-         font-family: system-ui, "Noto Sans Tamil", "Latha", sans-serif; line-height:1.5; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
-  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .top select { width:auto; padding:6px 10px; font-size:.9rem; }
-  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
-  p.sub { color: var(--muted); margin-top: 0; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
+  html { background:#07061a; }
+  body { margin:0; color:var(--text); min-height:100vh;
+         font-family: system-ui, "Noto Sans Tamil", "Latha", sans-serif; line-height:1.55;
+         background:
+           radial-gradient(900px 500px at 85% -10%, rgba(120,90,255,.28), transparent 60%),
+           radial-gradient(700px 500px at 0% 30%, rgba(60,40,140,.30), transparent 60%),
+           radial-gradient(800px 600px at 100% 100%, rgba(30,70,140,.22), transparent 60%),
+           linear-gradient(180deg, #0a0920 0%, #0d0b2b 55%, #07061a 100%);
+         background-attachment: fixed; }
+  #sky { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .star { position:absolute; border-radius:50%; background:#fff; opacity:.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .star { animation: twinkle 5s ease-in-out infinite; }
+    .wheel { animation: spin 240s linear infinite; }
+  }
+  @keyframes twinkle { 0%,100% { opacity:.15; } 50% { opacity:.95; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .moon { position:fixed; top:18px; right:18px; width:40px; height:40px; border-radius:50%; z-index:0; pointer-events:none;
+          box-shadow: inset -13px -4px 0 0 #f6efd2; filter: drop-shadow(0 0 10px rgba(246,239,210,.55)); opacity:.9; }
+  main { position:relative; z-index:1; max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  .hero { position:relative; overflow:hidden; padding:6px 0 4px; }
+  .wheel { position:absolute; width:230px; height:230px; right:-70px; top:-70px; opacity:.4; pointer-events:none; }
+  .wheel text { fill:var(--accent); font-size:13px; text-anchor:middle; }
+  .wheel circle { fill:none; stroke:var(--accent); stroke-width:1; }
+  .top { position:relative; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .top select { width:auto; padding:6px 10px; font-size:.9rem; margin-right:52px; }
+  h1 { font-size: 1.9rem; margin:0 0 .15rem; letter-spacing:.3px;
+       background:linear-gradient(90deg, #fff, var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1 .glyph { color:var(--gold); -webkit-text-fill-color:var(--gold); margin-right:6px; }
+  .foot { margin-top:28px; text-align:center; }
+  .foot p { margin:6px 0; }
+  a[hidden] { display:none; }
+  button.ghost { background:transparent; border:1px solid var(--line); box-shadow:none; font-weight:500; margin-top:10px; }
+  details.adv { margin-top:12px; }
+  details.adv summary { color:var(--muted); font-size:.9rem; }
+  button:disabled { opacity:.6; cursor:wait; }
+  p.sub { color:var(--muted); margin-top:0; max-width:34em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:16px;
+          box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+  @supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
+    .card { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  }
   label { display:block; font-size:.85rem; color:var(--muted); margin-top:12px; }
-  input, select { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:8px;
-          background:var(--bg); color:var(--text); }
+  input, select { width:100%; padding:10px; font-size:1rem; border:1px solid var(--line); border-radius:10px;
+          background:var(--field); color:var(--text); }
+  input:focus, select:focus, button:focus-visible, summary:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
   .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .check { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:.95rem; }
   .check input { width:auto; }
-  button { margin-top:16px; width:100%; padding:12px; font-size:1rem; border:0; border-radius:8px;
-           background:var(--accent); color:#fff; cursor:pointer; }
+  button { margin-top:16px; width:100%; padding:12px; font-size:1rem; border:0; border-radius:12px; font-weight:600;
+           background:linear-gradient(135deg, #7c5cff, #4b6bff); color:#fff; cursor:pointer;
+           box-shadow: 0 0 18px rgba(124,92,255,.45); }
+  button:hover { filter:brightness(1.12); }
   .scroll { overflow-x:auto; }
   table { border-collapse: collapse; width:100%; min-width:480px; }
   th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); font-size:.95rem; }
-  th { color:var(--muted); font-weight:600; font-size:.8rem; text-transform:uppercase; }
-  .si-cell { fill:none; stroke:var(--muted); stroke-width:1.5; }
+  th { color:var(--gold); font-weight:600; font-size:.8rem; text-transform:uppercase; letter-spacing:.4px; }
+  .si-cell { fill:rgba(124,92,255,.06); stroke:rgba(165,139,255,.6); stroke-width:1.5; }
   .si-txt { fill:var(--text); }
   .si-sign { fill:var(--muted); }
-  .si-asc { stroke:var(--accent); }
-  .si-asc-t { fill:var(--accent); }
+  .si-asc { stroke:var(--gold); }
+  .si-asc-t { fill:var(--gold); }
   .summary { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px; }
-  .sum-item { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .sum-item { background:rgba(124,92,255,.10); border:1px solid var(--line); border-radius:14px; padding:12px; }
   .sum-k { font-size:.75rem; color:var(--muted); }
-  .sum-v { font-size:1.05rem; font-weight:600; }
+  .sum-v { font-size:1.15rem; font-weight:700; color:var(--gold); }
+  .sum-sub { font-size:.8rem; color:var(--muted); margin-top:2px; }
   .note { color:var(--muted); font-size:.9rem; }
-  .err { color:#c0392b; }
+  .err { color:#ff8a80; }
   summary { cursor:pointer; }
   details.topic { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
   .v-line { stroke:var(--accent); stroke-width:2; }
   .v-wave { fill:none; stroke:var(--muted); stroke-width:2; }
-  .v-moon { fill:var(--text); }
-  .v-node { fill:var(--accent); }
-  .v-glow { fill:var(--accent); opacity:.18; }
+  .v-moon { fill:#f6efd2; }
+  .v-node { fill:var(--gold); }
+  .v-glow { fill:var(--accent); opacity:.25; }
   .v-lbl { fill:var(--text); }
   .v-dim { fill:var(--muted); }
   .v-ring { fill:none; stroke:var(--line); stroke-width:1.5; }
@@ -57,68 +103,115 @@
   .v-trop { stroke:#e8a317; stroke-width:3; }
   .v-trop-dot { fill:#e8a317; }
   .v-arc { fill:none; stroke:#e8a317; stroke-width:5; opacity:.5; }
-  .reflect { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:14px; }
-  .reflect h3 { margin:0 0 6px; font-size:1rem; }
+  .reflect { background:rgba(242,193,90,.07); border:1px solid rgba(242,193,90,.3); border-left:4px solid var(--gold);
+             border-radius:12px; padding:12px; margin-bottom:14px; }
+  .reflect h3 { margin:0 0 6px; font-size:1rem; color:var(--gold); }
   .reflect .why { color:var(--muted); font-size:.85rem; }
   .reflect .q { font-weight:600; }
   .fig { margin:10px 0; }
-  .fig input[type=range] { padding:0; }
-  .sum-sub { font-size:.8rem; color:var(--muted); margin-top:2px; }
+  .fig input[type=range] { padding:0; accent-color:var(--gold); }
+  a { color:var(--gold); }
 </style>
 </head>
 <body>
+<div id="sky" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
 <main>
+  <header class="hero">
+  <svg class="wheel" id="wheel" viewBox="0 0 240 240" aria-hidden="true"></svg>
   <div class="top">
     <div>
-      <h1>Birth chart</h1>
-      <p class="sub">Vedic (sidereal, Lahiri). A tool for reflection, not a prediction of your future.</p>
+      <h1><span class="glyph">✦</span><span data-i="title">Birth chart</span></h1>
+      <p class="sub" data-i="sub">Vedic (sidereal, Lahiri). A tool for reflection, not a prediction of your future.</p>
     </div>
     <select id="lang" aria-label="Language">
       <option value="en">English</option>
       <option value="ta">தமிழ்</option>
     </select>
   </div>
+  </header>
 
   <div class="card">
     <form id="f">
       <div class="row">
-        <div><label for="date">Birth date</label><input id="date" type="date" required value="1995-08-15"></div>
-        <div><label for="time">Birth time</label><input id="time" type="time" value="06:30"></div>
+        <div><label for="date" data-i="date">Birth date</label><input id="date" type="date" required></div>
+        <div><label for="time" data-i="time">Birth time</label><input id="time" type="time"></div>
       </div>
-      <div class="check"><input id="unknown" type="checkbox"><label for="unknown" style="margin:0;color:inherit">I don't know my birth time</label></div>
-      <label for="place">Birth place</label>
+      <div class="check"><input id="unknown" type="checkbox"><label for="unknown" style="margin:0;color:inherit" data-i="unknown">I don't know my birth time</label></div>
+      <label for="place" data-i="place">Birth place</label>
       <div style="display:flex; gap:8px;">
-        <input id="place" placeholder="e.g. Coimbatore" autocomplete="off">
-        <button type="button" id="find" style="margin:0; width:auto; padding:10px 16px;">Find</button>
+        <input id="place" placeholder="e.g. Coimbatore" data-ip="placeholder" autocomplete="off">
+        <button type="button" id="find" style="margin:0; width:auto; padding:10px 16px;" data-i="find">Find</button>
       </div>
       <div id="matches" class="note"></div>
-      <label for="tz">Timezone</label>
-      <input id="tz" required value="Asia/Kolkata">
-      <div class="row">
-        <div><label for="lat">Latitude</label><input id="lat" type="number" step="any" required value="11.0168"></div>
-        <div><label for="lon">Longitude</label><input id="lon" type="number" step="any" required value="76.9558"></div>
-      </div>
-      <button type="submit">Show my chart</button>
+      <details class="adv">
+        <summary data-i="adv">Advanced: timezone and coordinates (filled in for you)</summary>
+        <label for="tz" data-i="tz">Timezone</label>
+        <input id="tz">
+        <div class="row">
+          <div><label for="lat" data-i="lat">Latitude</label><input id="lat" type="number" step="any"></div>
+          <div><label for="lon" data-i="lon">Longitude</label><input id="lon" type="number" step="any"></div>
+        </div>
+      </details>
+      <button type="submit" data-i="show">Show my chart</button>
+      <button type="button" id="example" class="ghost" data-i="example">Try an example</button>
     </form>
   </div>
 
-  <div id="out"></div>
+  <div id="out" aria-live="polite"></div>
 
   <details class="card" id="how">
-    <summary><strong>How it works</strong></summary>
-    <p><strong>What this is.</strong> A tool for reflection. It shows where the planets were at the moment of birth. It does not predict your future, and it makes no claims about health, money or relationships.</p>
-    <p><strong>Settings used.</strong> Sidereal zodiac with the Lahiri ayanamsa, Whole Sign houses, and the mean node for Rahu (Ketu is opposite Rahu). Planet positions are measured from the centre of the Earth and come from the Swiss Ephemeris. Other programs can differ by a few arcminutes because of small differences in settings.</p>
-    <p><strong>Birth time.</strong> The Lagna (rising sign) changes sign about every two hours, so the houses are only as accurate as the birth time. If you don't know it, we show no Lagna or houses. A "?" means that planet changes sign or nakshatra during that day, and "~" means the degree is approximate.</p>
-    <p><strong>Your data.</strong> We don't save your birth details in a database. The place name you search for is sent to OpenStreetMap to find its coordinates.</p>
+    <summary><strong data-i="howTitle">How it works</strong></summary>
+    <p><strong data-i="how1h">What this is.</strong> <span data-i="how1">A tool for reflection. It shows where the planets were at the moment of birth. It does not predict your future, and it makes no claims about health, money or relationships.</span></p>
+    <p><strong data-i="how2h">Settings used.</strong> <span data-i="how2">Sidereal zodiac with the Lahiri ayanamsa, Whole Sign houses, and the mean node for Rahu (Ketu is opposite Rahu). Planet positions are measured from the centre of the Earth and come from the Swiss Ephemeris. Other programs can differ by a few arcminutes because of small differences in settings.</span></p>
+    <p><strong data-i="how3h">Birth time.</strong> <span data-i="how3">The Lagna (rising sign) changes sign about every two hours, so the houses are only as accurate as the birth time. If you don't know it, we show no Lagna or houses. A "?" means that planet changes sign or nakshatra during that day, and "~" means the degree is approximate.</span></p>
+    <p><strong data-i="how4h">Your data.</strong> <span data-i="how4">We don't save your birth details in a database. The place name you search for is sent to OpenStreetMap to find its coordinates.</span></p>
   </details>
 
   <details class="card" id="learn-card">
     <summary><strong id="learn-title">Learn</strong></summary>
     <div id="learn"></div>
   </details>
+  <footer class="foot">
+    <p><a id="fb-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-i="feedback">Something wrong in your chart? Tell us</a></p>
+    <p class="note"><span data-i="calc">Planet positions are calculated with the Swiss Ephemeris.</span> <a id="src-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-i="source">Source code</a></p>
+  </footer>
 </main>
 
 <script>
+// ---------- settings you can change ----------
+// Paste the link of your feedback form (or a mailto: link) between the quotes. Empty = no link is shown.
+const FEEDBACK_URL = "https://forms.gle/uVpzbiS2Xqw7ZNyYA";
+// Paste your public repository link here once the code is public (needed for the AGPL licence). Empty = no link.
+const SOURCE_URL = "";
+
+// ---------- sky decoration ----------
+const SIGN_GLYPH = ["\u2648","\u2649","\u264A","\u264B","\u264C","\u264D","\u264E","\u264F","\u2650","\u2651","\u2652","\u2653"].map(g => g + "\uFE0E");
+const REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+(function makeSky() {
+  const sky = document.getElementById("sky");
+  if (!sky) return;
+  const n = REDUCE ? 50 : 80;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    const size = Math.random() < 0.12 ? 3 : (Math.random() < 0.5 ? 2 : 1.4);
+    s.style.cssText = "left:" + (Math.random() * 100).toFixed(2) + "%; top:" + (Math.random() * 100).toFixed(2) + "%; width:" + size + "px; height:" + size +
+      "px; animation-duration:" + (3 + Math.random() * 6).toFixed(1) + "s; animation-delay:-" + (Math.random() * 8).toFixed(1) + "s;";
+    sky.appendChild(s);
+  }
+  const wheel = document.getElementById("wheel");
+  if (wheel) {
+    let w = '<circle cx="120" cy="120" r="108"/><circle cx="120" cy="120" r="82"/>';
+    for (let i = 0; i < 12; i++) {
+      const a = (i * 30 + 15) * Math.PI / 180;
+      w += '<text x="' + (120 + 95 * Math.sin(a)).toFixed(1) + '" y="' + (120 - 95 * Math.cos(a) + 5).toFixed(1) + '">' + SIGN_GLYPH[i] + '</text>';
+    }
+    wheel.innerHTML = w;
+  }
+})();
+
 // ---------- names in English and Tamil ----------
 const SIGNS_EN = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 const SIGNS_TA = ["மேஷம்","ரிஷபம்","மிதுனம்","கடகம்","சிம்மம்","கன்னி","துலாம்","விருச்சிகம்","தனுசு","மகரம்","கும்பம்","மீனம்"];
@@ -143,6 +236,23 @@ const UI = {
     needsTime: "needs birth time", pada: "pada",
     lagnaHead: "Lagna", noLagnaHead: "Lagna and houses: not available without a birth time",
     head: ["Planet","Sign","Degree","Nakshatra","Pada","House",""],
+    s: {
+      pageTitle: "Astro: your birth chart", title: "Birth chart",
+      sub: "Vedic (sidereal, Lahiri). A tool for reflection, not a prediction of your future.",
+      date: "Birth date", time: "Birth time", unknown: "I don't know my birth time", place: "Birth place",
+      adv: "Advanced: timezone and coordinates (filled in for you)", example: "Try an example",
+      placeholder: "e.g. Coimbatore", find: "Find", tz: "Timezone", lat: "Latitude", lon: "Longitude", show: "Show my chart",
+      feedback: "Something wrong in your chart? Tell us", calc: "Planet positions are calculated with the Swiss Ephemeris.", source: "Source code",
+      howTitle: "How it works",
+      how1h: "What this is.", how1: "A tool for reflection. It shows where the planets were at the moment of birth. It does not predict your future, and it makes no claims about health, money or relationships.",
+      how2h: "Settings used.", how2: "Sidereal zodiac with the Lahiri ayanamsa, Whole Sign houses, and the mean node for Rahu (Ketu is opposite Rahu). Planet positions are measured from the centre of the Earth and come from the Swiss Ephemeris. Other programs can differ by a few arcminutes because of small differences in settings.",
+      how3h: "Birth time.", how3: "The Lagna (rising sign) changes sign about every two hours, so the houses are only as accurate as the birth time. If you don't know it, we show no Lagna or houses. A \"?\" means that planet changes sign or nakshatra during that day, and \"~\" means the degree is approximate.",
+      how4h: "Your data.", how4: "We don't save your birth details in a database. The place name you search for is sent to OpenStreetMap to find its coordinates."
+    },
+    m: { short: "Type at least 2 letters.", searching: "Searching...", none: "No match found. Try adding the country.",
+         unavailable: "Place search is unavailable. You can type the details below.", selected: "Selected: ",
+         needPlace: "Please search for your birth place and pick one of the results first.",
+         errPrefix: "Could not make the chart: ", errServer: "Something went wrong. Is the server running?" },
     retro: "(R)", asc: "Asc", chartName: "Rasi chart", chartNoLagna: "Rasi chart (no Lagna)", chartSub: "Lahiri, Whole Sign",
     unknownNote: "Without a birth time the rising sign and houses can't be known. Planets are shown for noon. A '?' means that planet changes sign or nakshatra during that day, so it could be different, and '~' means the degree is approximate.",
     foot: "R = retrograde. Whole Sign houses. Rahu is the mean node.",
@@ -169,6 +279,23 @@ const UI = {
     needsTime: "பிறந்த நேரம் தேவை", pada: "பாதம்",
     lagnaHead: "லக்னம்", noLagnaHead: "பிறந்த நேரம் இல்லாமல் லக்னம், பாவங்களைக் கணிக்க முடியாது",
     head: ["கிரகம்","ராசி","பாகை","நட்சத்திரம்","பாதம்","பாவம்",""],
+    s: {
+      pageTitle: "ஜாதகம்", title: "ஜனன ஜாதகம்",
+      sub: "நிராயண (லஹிரி) முறை. இது சிந்தனைக்கான கருவி, உங்கள் எதிர்காலத்தின் கணிப்பு அல்ல.",
+      date: "பிறந்த தேதி", time: "பிறந்த நேரம்", unknown: "பிறந்த நேரம் எனக்குத் தெரியாது", place: "பிறந்த இடம்",
+      adv: "மேம்பட்டவை: நேர மண்டலம், ஆயத்தொலைவுகள் (தானாக நிரப்பப்படும்)", example: "ஓர் எடுத்துக்காட்டைப் பார்க்க",
+      placeholder: "எ.கா. கோயம்புத்தூர்", find: "தேடு", tz: "நேர மண்டலம்", lat: "அட்சரேகை", lon: "தீர்க்கரேகை", show: "என் ஜாதகத்தைக் காட்டு",
+      feedback: "உங்கள் ஜாதகத்தில் ஏதேனும் தவறு தெரிகிறதா? எங்களிடம் சொல்லுங்கள்", calc: "கிரக நிலைகள் Swiss Ephemeris மூலம் கணக்கிடப்படுகின்றன.", source: "மூலக் குறியீடு",
+      howTitle: "இது எப்படி வேலை செய்கிறது",
+      how1h: "இது என்ன.", how1: "சிந்தனைக்கான ஒரு கருவி. பிறந்த நேரத்தில் கிரகங்கள் எங்கே இருந்தன என்பதைக் காட்டுகிறது. உங்கள் எதிர்காலத்தைக் கணிக்காது; ஆரோக்கியம், பணம், உறவுகள் பற்றி எந்தக் கூற்றையும் முன்வைக்காது.",
+      how2h: "பயன்படுத்தும் முறைகள்.", how2: "நிராயண ராசிச் சக்கரம், லஹிரி அயனாம்சம், சம ராசி பாவங்கள், ராகுவுக்குச் சராசரி முனை (கேது அதற்கு நேர் எதிரே). கிரக நிலைகள் பூமியின் மையத்திலிருந்து அளக்கப்பட்டவை; Swiss Ephemeris மூலம் பெறப்பட்டவை. அமைப்புகளில் உள்ள சிறு வேறுபாடுகளால் மற்ற மென்பொருள்களில் சில கலை அளவு வித்தியாசம் தெரியலாம்.",
+      how3h: "பிறந்த நேரம்.", how3: "லக்னம் ஏறத்தாழ ஒவ்வொரு இரண்டு மணி நேரத்துக்கும் மாறுவதால், பாவங்கள் பிறந்த நேரம் எவ்வளவு துல்லியமோ அவ்வளவே துல்லியமாக இருக்கும். நேரம் தெரியாவிட்டால் லக்னமும் பாவங்களும் காட்டப்படாது. \"?\" என்றால் அன்றைய நாளில் அந்தக் கிரகம் ராசி அல்லது நட்சத்திரம் மாறுகிறது; \"~\" என்றால் பாகை தோராயமானது.",
+      how4h: "உங்கள் தகவல்.", how4: "உங்கள் பிறந்த விவரங்களை நாங்கள் தரவுத்தளத்தில் சேமிப்பதில்லை. நீங்கள் தேடும் இடத்தின் பெயர், அதன் ஆயத்தொலைவுகளைக் கண்டறிய OpenStreetMap-க்கு அனுப்பப்படுகிறது."
+    },
+    m: { short: "குறைந்தது 2 எழுத்துகளை உள்ளிடவும்.", searching: "தேடுகிறது...", none: "பொருத்தம் எதுவும் இல்லை. நாட்டின் பெயரையும் சேர்த்துப் பாருங்கள்.",
+         unavailable: "இடத் தேடல் இப்போது கிடைக்கவில்லை. விவரங்களைக் கீழே உள்ளிடலாம்.", selected: "தேர்ந்தெடுக்கப்பட்டது: ",
+         needPlace: "முதலில் பிறந்த இடத்தைத் தேடி, முடிவுகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+         errPrefix: "ஜாதகம் உருவாக்க முடியவில்லை: ", errServer: "ஏதோ தவறு நடந்துவிட்டது. சேவையகம் இயங்குகிறதா?" },
     retro: "(வ)", asc: "லக்", chartName: "ராசி கட்டம்", chartNoLagna: "ராசி கட்டம் (லக்னம் இல்லை)", chartSub: "லஹிரி, சம ராசி பாவம்",
     unknownNote: "பிறந்த நேரம் தெரியாததால் லக்னமும் பாவங்களும் கணிக்க முடியாது. கிரகங்கள் நண்பகலுக்குக் கணக்கிடப்பட்டவை. '?' என்றால் அன்றைய நாளில் அந்தக் கிரகம் ராசி அல்லது நட்சத்திரம் மாறுகிறது. '~' என்றால் பாகை தோராயமானது.",
     foot: "(வ) = வக்ரம். சம ராசி பாவ முறை. ராகு சராசரி (mean) முனை.",
@@ -210,13 +337,14 @@ const matches = document.getElementById("matches");
 
 async function findPlace() {
   const q = place.value.trim();
-  if (q.length < 2) { matches.textContent = "Type at least 2 letters."; return; }
-  matches.textContent = "Searching...";
+  const M = UI[lang].m;
+  if (q.length < 2) { matches.textContent = M.short; return; }
+  matches.textContent = M.searching;
   try {
     const r = await fetch("/places?q=" + encodeURIComponent(q));
     const list = await r.json();
-    if (!r.ok) { matches.textContent = "Place search is unavailable. You can type the details below."; return; }
-    if (list.length === 0) { matches.textContent = "No match found. Try adding the country."; return; }
+    if (!r.ok) { matches.textContent = M.unavailable; return; }
+    if (list.length === 0) { matches.textContent = M.none; return; }
     matches.innerHTML = "";
     list.forEach(m => {
       const b = document.createElement("button");
@@ -227,12 +355,12 @@ async function findPlace() {
         document.getElementById("lat").value = m.latitude.toFixed(4);
         document.getElementById("lon").value = m.longitude.toFixed(4);
         document.getElementById("tz").value = m.timezone;
-        matches.textContent = "Selected: " + m.name + " (" + m.timezone + ")";
+        matches.textContent = M.selected + m.name + " (" + m.timezone + ")";
       });
       matches.appendChild(b);
     });
   } catch (err) {
-    matches.textContent = "Place search is unavailable. You can type the details below.";
+    matches.textContent = M.unavailable;
   }
 }
 document.getElementById("find").addEventListener("click", findPlace);
@@ -338,7 +466,7 @@ function nodesSvg() {
   }
   const path = pts.join(" ");
   const node = (x, label) =>
-    '<circle class="v-glow" cx="' + x + '" cy="' + y0 + '" r="26"><animate attributeName="r" values="22;30;22" dur="3s" repeatCount="indefinite"/></circle>' +
+    '<circle class="v-glow" cx="' + x + '" cy="' + y0 + '" r="26">' + (REDUCE ? '' : '<animate attributeName="r" values="22;30;22" dur="3s" repeatCount="indefinite"/>') + '</circle>' +
     '<circle class="v-node" cx="' + x + '" cy="' + y0 + '" r="5"/>' +
     '<text class="v-lbl" x="' + x + '" y="' + (y0 + 26) + '" text-anchor="middle" font-size="13" font-weight="bold">' + label + '</text>';
   return '<svg viewBox="0 0 400 190" role="img" aria-label="' + V.nodesTitle + '" style="width:100%; max-width:460px; display:block; margin:8px auto;">' +
@@ -348,7 +476,7 @@ function nodesSvg() {
     '<line class="v-line" x1="10" y1="158" x2="30" y2="158"/><text class="v-dim" x="36" y="162" font-size="11">' + V.sunPath + '</text>' +
     '<line class="v-wave" x1="10" y1="176" x2="30" y2="176"/><text class="v-dim" x="36" y="180" font-size="11">' + V.moonPath + '</text>' +
     '<text class="v-dim" x="200" y="' + (y0 + 44) + '" text-anchor="middle" font-size="10">' + V.zone + '</text>' +
-    '<circle class="v-moon" r="7"><animateMotion dur="14s" repeatCount="indefinite" path="' + path + '"/></circle>' +
+    (REDUCE ? '<circle class="v-moon" cx="130" cy="47" r="7"/>' : '<circle class="v-moon" r="7"><animateMotion dur="14s" repeatCount="indefinite" path="' + path + '"/></circle>') +
     '</svg>';
 }
 
@@ -430,6 +558,8 @@ function addPicture(box, title, build, caption, open) {
 }
 
 // ---------- summary card ----------
+function glyph(enSign) { return SIGN_GLYPH[SIGNS_EN.indexOf(enSign)] + " "; }
+
 function summaryHtml(data) {
   const U = UI[lang];
   const moon = data.planets.Moon;
@@ -437,11 +567,11 @@ function summaryHtml(data) {
   const moonSure = data.time_known !== false || moon.sign_certain !== false;
   const starSure = data.time_known !== false || moon.nakshatra_certain !== false;
   const items = [
-    [U.lagna, data.lagna ? nm("signs", data.lagna.sign) : U.needsTime],
-    [U.moonSign, nm("signs", moon.sign) + (moonSure ? "" : " ?")],
+    [U.lagna, data.lagna ? glyph(data.lagna.sign) + nm("signs", data.lagna.sign) : U.needsTime],
+    [U.moonSign, glyph(moon.sign) + nm("signs", moon.sign) + (moonSure ? "" : " ?")],
     [U.star, nm("naks", moon.nakshatra) + (starSure ? ", " + U.pada + " " + moon.pada : " ?"),
       (starSure && nakInfo(moon.nakshatra)) ? U.deity + ": " + (lang === "ta" && nakInfo(moon.nakshatra).deity_ta ? nakInfo(moon.nakshatra).deity_ta : nakInfo(moon.nakshatra).deity) + " \u00B7 " + U.lord + ": " + nm("planets", nakInfo(moon.nakshatra).lord) : ""],
-    [U.sunSign, nm("signs", sun.sign)],
+    [U.sunSign, glyph(sun.sign) + nm("signs", sun.sign)],
   ];
   let s = '<div class="summary">';
   for (const [k, v, sub] of items) {
@@ -501,6 +631,13 @@ function southIndianSvg(data) {
 // ---------- form submit ----------
 f.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!document.getElementById("tz").value.trim() ||
+      document.getElementById("lat").value === "" || document.getElementById("lon").value === "") {
+    out.textContent = UI[lang].m.needPlace;
+    return;
+  }
+  const btn = f.querySelector('button[type="submit"]');
+  btn.disabled = true;
   out.textContent = UI[lang].calculating;
   const body = {
     birth_date: document.getElementById("date").value,
@@ -521,21 +658,50 @@ f.addEventListener("submit", async (e) => {
       out.innerHTML = "";
       const p = document.createElement("p");
       p.className = "err";
-      p.textContent = "Could not make the chart: " + JSON.stringify(data.detail);
+      p.textContent = UI[lang].m.errPrefix + JSON.stringify(data.detail);
       out.appendChild(p);
       return;
     }
     lastData = data;
     render(data);
+    if (out.scrollIntoView) out.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" });
   } catch (err) {
-    out.textContent = "Something went wrong. Is the server running?";
+    out.textContent = UI[lang].m.errServer;
+  } finally {
+    btn.disabled = false;
   }
 });
+
+// ---------- "Try an example" (a made-up person) ----------
+document.getElementById("example").addEventListener("click", () => {
+  document.getElementById("date").value = "1995-08-15";
+  document.getElementById("time").value = "06:30";
+  unknown.checked = false; timeInput.disabled = false;
+  place.value = "Coimbatore";
+  document.getElementById("tz").value = "Asia/Kolkata";
+  document.getElementById("lat").value = "11.0018";
+  document.getElementById("lon").value = "76.9629";
+  matches.textContent = UI[lang].m.selected + "Coimbatore (Asia/Kolkata)";
+  f.dispatchEvent(new Event("submit", { cancelable: true }));
+});
+
+// ---------- page text in the chosen language ----------
+function applyStatic() {
+  const S = UI[lang].s;
+  document.querySelectorAll("[data-i]").forEach(el => { const k = el.getAttribute("data-i"); if (S[k] != null) el.textContent = S[k]; });
+  document.querySelectorAll("[data-ip]").forEach(el => { const k = el.getAttribute("data-ip"); if (S[k] != null) el.setAttribute("placeholder", S[k]); });
+  const fb = document.getElementById("fb-link");
+  if (fb) { fb.hidden = !FEEDBACK_URL; if (FEEDBACK_URL) fb.href = FEEDBACK_URL; }
+  const src = document.getElementById("src-link");
+  if (src) { src.hidden = !SOURCE_URL; if (SOURCE_URL) src.href = SOURCE_URL; }
+  document.title = S.pageTitle;
+}
 
 // ---------- language switch ----------
 document.getElementById("lang").addEventListener("change", (e) => {
   lang = e.target.value;
   document.documentElement.lang = lang;
+  applyStatic();
   renderLearn();
   if (lastData) render(lastData);
 });
@@ -643,6 +809,7 @@ function render(data) {
   card.appendChild(foot);
   out.appendChild(card);
 }
+applyStatic();
 </script>
 </body>
 </html>
