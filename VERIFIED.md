@@ -24,5 +24,7 @@ Vedic astrology program.
 
 No personal birth details are published here. The tests use made-up births.
 
+<<<<<<< Updated upstream
 Last compared: 14.12.2026 & december 14 
 Code version checked: 0501cde
+
